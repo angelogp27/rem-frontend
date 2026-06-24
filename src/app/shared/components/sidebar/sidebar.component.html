@@ -1,0 +1,16 @@
+<nav class="sidebar-nav" aria-label="Menú principal">
+  <mat-nav-list>
+    @for (item of menuItems; track item.route) {
+      <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    }
+  </mat-nav-list>
+
+  <!-- TODO: Reemplazar con logo oficial o marca del sistema -->
+  <div class="sidebar-footer">
+    <mat-icon class="footer-icon">engineering</mat-icon>
+    <span class="footer-text">REM v1.0</span>
+  </div>
+</nav>

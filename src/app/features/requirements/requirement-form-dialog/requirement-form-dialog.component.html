@@ -1,0 +1,70 @@
+<h2 mat-dialog-title>
+  <mat-icon class="dialog-title-icon">{{ isEditMode ? 'edit' : 'add_task' }}</mat-icon>
+  {{ isEditMode ? 'Editar Requisito ' + data.requirement?.codigo : 'Nuevo Requisito' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" id="req-form" (ngSubmit)="onSubmit()">
+    
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Tipo de Requisito</mat-label>
+        <mat-select formControlName="tipo" [disabled]="isEditMode">
+          <mat-option value="RF">Funcional (RF)</mat-option>
+          <mat-option value="RNF">No Funcional (RNF)</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Prioridad</mat-label>
+        <mat-select formControlName="prioridad">
+          <mat-option value="BAJA">Baja</mat-option>
+          <mat-option value="MEDIA">Media</mat-option>
+          <mat-option value="ALTA">Alta</mat-option>
+          <mat-option value="CRITICA">Crítica</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descripción Detallada</mat-label>
+      <textarea matInput formControlName="descripcion" rows="5" placeholder="El sistema debe permitir..." maxlength="1000"></textarea>
+      <mat-hint align="end">{{ form.get('descripcion')?.value?.length || 0 }}/1000</mat-hint>
+      @if (form.get('descripcion')?.hasError('required') && form.get('descripcion')?.touched) {
+        <mat-error>La descripción es obligatoria</mat-error>
+      }
+      @if (form.get('descripcion')?.hasError('minlength')) {
+        <mat-error>Mínimo 10 caracteres</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Costo Estimado ($)</mat-label>
+        <span matTextPrefix>$&nbsp;</span>
+        <input matInput type="number" formControlName="costoEstimado" min="0" step="100" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Asignar Técnico (Opcional)</mat-label>
+        <mat-select formControlName="asignadoAId">
+          <mat-option value="">-- Sin asignar --</mat-option>
+          @for (tec of tecnicos(); track tec.id) {
+            <mat-option [value]="tec.id">{{ tec.username }} ({{ tec.email }})</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isLoading()">Cancelar</button>
+  <button mat-flat-button color="primary" type="submit" form="req-form" [disabled]="isLoading() || form.invalid">
+    @if (isLoading()) {
+      <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+    }
+    {{ isEditMode ? 'Guardar Cambios' : 'Crear Requisito' }}
+  </button>
+</mat-dialog-actions>

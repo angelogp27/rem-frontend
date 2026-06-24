@@ -1,0 +1,111 @@
+.req-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  flex: 1;
+}
+
+.search-field {
+  min-width: 250px;
+  flex: 1;
+}
+
+.small-filter {
+  width: 140px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px dashed #ccc;
+  color: #666;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #bbb;
+  margin-bottom: 16px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.table-row:hover {
+  background: #f8f9fa;
+}
+
+.codigo-chip {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: #424242;
+}
+
+.td-desc {
+  max-width: 300px;
+}
+
+.desc-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Badges de Prioridad */
+.prio-chip {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.prio-critica { background: #ffebee; color: #c62828; }
+.prio-alta { background: #fff3e0; color: #ef6c00; }
+.prio-media { background: #e3f2fd; color: #1565c0; }
+.prio-baja { background: #f5f5f5; color: #616161; }
+
+/* Badges de Estado */
+.estado-chip {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.estado-registrado { background: #fff; border-color: #bdbdbd; color: #616161; }
+.estado-analisis { background: #fff8e1; border-color: #ffc107; color: #f57f17; }
+.estado-validado { background: #e8eaf6; border-color: #3f51b5; color: #283593; }
+.estado-aprobado { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+
+.delete-action {
+  color: #c62828;
+}

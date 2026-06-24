@@ -1,0 +1,103 @@
+import { Component, inject, signal, OnInit } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ProjectService } from '../../../core/services/project.service';
+import type { Project } from '../../../core/models';
+
+import { RequirementListComponent } from '../../requirements/requirement-list/requirement-list.component';
+import { TraceabilityMatrixComponent } from '../../requirements/traceability-matrix/traceability-matrix.component';
+
+@Component({
+  selector: 'app-project-detail',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatChipsModule,
+    MatDividerModule,
+    MatProgressSpinnerModule,
+    MatTabsModule,
+    RequirementListComponent,
+    TraceabilityMatrixComponent,
+  ],
+  templateUrl: './project-detail.component.html',
+  styleUrl: './project-detail.component.css',
+})
+export class ProjectDetailComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly location = inject(Location);
+  private readonly projectService = inject(ProjectService);
+  private readonly snackBar = inject(MatSnackBar);
+
+  readonly project = signal<Project | null>(null);
+  readonly isLoading = signal(true);
+
+  ngOnInit(): void {
+    const projectId = this.route.snapshot.paramMap.get('projectId');
+    if (projectId) {
+      this.loadProject(projectId);
+    } else {
+      this.goBack();
+    }
+  }
+
+  private loadProject(id: string): void {
+    this.isLoading.set(true);
+    this.projectService.getProject(id).subscribe({
+      next: (response) => {
+        if (response.success && response.data) {
+          this.project.set(response.data);
+        }
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.snackBar.open('Error al cargar el proyecto', 'Cerrar', {
+          duration: 4000,
+          panelClass: 'snackbar-error',
+        });
+        this.isLoading.set(false);
+        this.goBack();
+      },
+    });
+  }
+
+  goBack(): void {
+    this.location.back();
+  }
+
+  getEstadoClass(estado?: string): string {
+    if (!estado) return '';
+    const map: Record<string, string> = {
+      ACTIVO: 'chip-activo',
+      PAUSADO: 'chip-pausado',
+      CERRADO: 'chip-cerrado',
+    };
+    return map[estado] || '';
+  }
+
+  exportarERS(): void {
+    const p = this.project();
+    if (!p) return;
+    
+    this.snackBar.open('Generando documento...', '', { duration: 2000 });
+    this.projectService.exportERS(p.id).subscribe({
+      next: () => {
+        this.snackBar.open('Documento exportado', 'OK', { duration: 3000, panelClass: 'snackbar-success' });
+      },
+      error: () => {
+        this.snackBar.open('Error al exportar documento', 'Cerrar', { duration: 3000, panelClass: 'snackbar-error' });
+      }
+    });
+  }
+}

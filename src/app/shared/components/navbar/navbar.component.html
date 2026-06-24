@@ -1,0 +1,30 @@
+<mat-toolbar color="primary" class="navbar">
+  <button mat-icon-button (click)="onToggleSidebar()" aria-label="Abrir menú lateral">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <!-- TODO: Reemplazar con logo oficial del proyecto -->
+  <span class="navbar-brand" routerLink="/dashboard">
+    <mat-icon class="brand-icon">assignment</mat-icon>
+    REM System
+  </span>
+
+  <span class="spacer"></span>
+
+  @if (user$ | async; as user) {
+    <span class="welcome-text">Hola, {{ user.username }}</span>
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Menú de usuario">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item routerLink="/profile">
+        <mat-icon>person</mat-icon>
+        <span>Mi Perfil</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Cerrar Sesión</span>
+      </button>
+    </mat-menu>
+  }
+</mat-toolbar>

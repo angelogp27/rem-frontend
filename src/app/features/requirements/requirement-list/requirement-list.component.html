@@ -1,0 +1,172 @@
+<div class="req-list-container">
+  
+  <!-- Toolbar de Acciones y Filtros -->
+  <div class="toolbar">
+    <div class="filters">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar requisito</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [formControl]="searchControl" placeholder="Buscar por código o descripción" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="small-filter">
+        <mat-label>Tipo</mat-label>
+        <mat-select [formControl]="tipoFilter">
+          <mat-option value="">Todos</mat-option>
+          <mat-option value="RF">Funcional (RF)</mat-option>
+          <mat-option value="RNF">No Funcional (RNF)</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="small-filter">
+        <mat-label>Estado</mat-label>
+        <mat-select [formControl]="estadoFilter">
+          <mat-option value="">Todos</mat-option>
+          <mat-option value="REGISTRADO">Registrado</mat-option>
+          <mat-option value="EN_ANALISIS">En Análisis</mat-option>
+          <mat-option value="VALIDADO">Validado</mat-option>
+          <mat-option value="APROBADO">Aprobado</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="small-filter">
+        <mat-label>Prioridad</mat-label>
+        <mat-select [formControl]="prioridadFilter">
+          <mat-option value="">Todas</mat-option>
+          <mat-option value="BAJA">Baja</mat-option>
+          <mat-option value="MEDIA">Media</mat-option>
+          <mat-option value="ALTA">Alta</mat-option>
+          <mat-option value="CRITICA">Crítica</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <button mat-flat-button color="primary" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Nuevo Requisito
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+
+  @if (!isLoading()) {
+    @if (dataSource.data.length === 0) {
+      <div class="empty-state">
+        <mat-icon>list_alt</mat-icon>
+        <p>No hay requisitos en este proyecto aún.</p>
+        <button mat-stroked-button color="primary" (click)="openCreateDialog()">Agregar Requisito</button>
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="dataSource" matSort>
+          
+          <!-- Código -->
+          <ng-container matColumnDef="codigo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Código </th>
+            <td mat-cell *matCellDef="let req"> 
+              <span class="codigo-chip">{{ req.codigo }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Descripción -->
+          <ng-container matColumnDef="descripcion">
+            <th mat-header-cell *matHeaderCellDef> Descripción </th>
+            <td mat-cell *matCellDef="let req" class="td-desc">
+              <div class="desc-text" [title]="req.descripcion">{{ req.descripcion }}</div>
+            </td>
+          </ng-container>
+
+          <!-- Tipo -->
+          <ng-container matColumnDef="tipo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo </th>
+            <td mat-cell *matCellDef="let req">
+              {{ req.tipo === 'RF' ? 'Funcional' : 'No Funcional' }}
+            </td>
+          </ng-container>
+
+          <!-- Estado -->
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
+            <td mat-cell *matCellDef="let req">
+              <span class="estado-chip" [ngClass]="getEstadoClass(req.estado)">
+                {{ req.estado }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Prioridad -->
+          <ng-container matColumnDef="prioridad">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Prioridad </th>
+            <td mat-cell *matCellDef="let req">
+              <span class="prio-chip" [ngClass]="getPrioridadClass(req.prioridad)">
+                {{ req.prioridad }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Asignado -->
+          <ng-container matColumnDef="asignado">
+            <th mat-header-cell *matHeaderCellDef> Asignado A </th>
+            <td mat-cell *matCellDef="let req">
+              {{ req.asignadoA?.username || 'Sin asignar' }}
+            </td>
+          </ng-container>
+
+          <!-- Acciones -->
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef> Acciones </th>
+            <td mat-cell *matCellDef="let req">
+              <button mat-icon-button [matMenuTriggerFor]="menu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <!-- Change Status Submenu -->
+                <button mat-menu-item [matMenuTriggerFor]="statusMenu">
+                  <mat-icon>published_with_changes</mat-icon>
+                  <span>Cambiar Estado</span>
+                </button>
+                <button mat-menu-item (click)="openEditDialog(req)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Editar</span>
+                </button>
+                <!-- TODO: Ver Historial -->
+                <button mat-menu-item>
+                  <mat-icon>history</mat-icon>
+                  <span>Historial</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="deleteRequirement(req)" class="delete-action">
+                  <mat-icon color="warn">delete</mat-icon>
+                  <span>Eliminar</span>
+                </button>
+              </mat-menu>
+
+              <!-- Submenú de estados -->
+              <mat-menu #statusMenu="matMenu">
+                <button mat-menu-item (click)="changeStatus(req, 'REGISTRADO')" [disabled]="req.estado === 'REGISTRADO'">Registrado</button>
+                <button mat-menu-item (click)="changeStatus(req, 'EN_ANALISIS')" [disabled]="req.estado === 'EN_ANALISIS'">En Análisis</button>
+                <button mat-menu-item (click)="changeStatus(req, 'VALIDADO')" [disabled]="req.estado === 'VALIDADO'">Validado</button>
+                <button mat-menu-item (click)="changeStatus(req, 'APROBADO')" [disabled]="req.estado === 'APROBADO'">Aprobado</button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="totalElements"
+          [pageSize]="pageSize"
+          [pageIndex]="pageIndex"
+          [pageSizeOptions]="[5, 10, 20]"
+          (page)="onPageChange($event)">
+        </mat-paginator>
+      </div>
+    }
+  }
+</div>

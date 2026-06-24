@@ -1,0 +1,17 @@
+.sidenav-container {
+  position: absolute;
+  top: 64px; /* Altura del toolbar */
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.sidenav {
+  width: 250px;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+.main-content {
+  padding: 0;
+  min-height: 100%;
+}

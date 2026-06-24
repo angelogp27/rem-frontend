@@ -1,0 +1,80 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    @if (user$ | async; as user) {
+      <h1>Bienvenido, {{ user.username }}</h1>
+      <p class="subtitle">Panel de control del sistema de gestión de requisitos</p>
+    } @else {
+      <h1>Dashboard</h1>
+    }
+  </div>
+
+  <!-- Tarjetas de estadísticas -->
+  <div class="stats-grid">
+    <mat-card class="stat-card" appearance="outlined">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon projects">folder</mat-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats().totalProjects }}</span>
+            <span class="stat-label">Proyectos</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card" appearance="outlined">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon requirements">assignment</mat-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats().totalRequirements }}</span>
+            <span class="stat-label">Requisitos Totales</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card" appearance="outlined">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon approved">check_circle</mat-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats().approvedRequirements }}</span>
+            <span class="stat-label">Aprobados</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card" appearance="outlined">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon pending">hourglass_empty</mat-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ stats().pendingRequirements }}</span>
+            <span class="stat-label">Pendientes</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Acceso rápido -->
+  <div class="quick-actions">
+    <h2>Acceso Rápido</h2>
+    <div class="actions-grid">
+      <button mat-flat-button color="primary" routerLink="/projects/new">
+        <mat-icon>add</mat-icon>
+        Nuevo Proyecto
+      </button>
+      <button mat-stroked-button routerLink="/projects">
+        <mat-icon>folder_open</mat-icon>
+        Ver Proyectos
+      </button>
+      <button mat-stroked-button routerLink="/export">
+        <mat-icon>description</mat-icon>
+        Exportar ERS
+      </button>
+    </div>
+  </div>
+</div>

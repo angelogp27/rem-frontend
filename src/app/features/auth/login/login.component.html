@@ -1,0 +1,74 @@
+<div class="login-wrapper">
+  <mat-card class="login-card" appearance="outlined">
+    <mat-card-header>
+      <div class="login-header">
+        <!-- TODO: Reemplazar con logo oficial del proyecto -->
+        <mat-icon class="login-logo">assignment</mat-icon>
+        <h1>Requirement Management</h1>
+        <p class="subtitle">Sistema de Gestión de Requisitos</p>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (errorMessage(); as error) {
+        <div class="error-banner">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ error }}</span>
+        </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="username" placeholder="Ingresa tu usuario" autocomplete="username" />
+          <mat-icon matPrefix>person</mat-icon>
+          @if (loginForm.get('username')?.hasError('required') && loginForm.get('username')?.touched) {
+            <mat-error>El usuario es obligatorio</mat-error>
+          }
+          @if (loginForm.get('username')?.hasError('minlength') && loginForm.get('username')?.touched) {
+            <mat-error>Mínimo 3 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input
+            matInput
+            formControlName="password"
+            [type]="hidePassword() ? 'password' : 'text'"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+          />
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()">
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched) {
+            <mat-error>La contraseña es obligatoria</mat-error>
+          }
+          @if (loginForm.get('password')?.hasError('minlength') && loginForm.get('password')?.touched) {
+            <mat-error>Mínimo 6 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-checkbox formControlName="rememberMe" class="remember-me">
+          Recordarme
+        </mat-checkbox>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          class="login-button full-width"
+          [disabled]="isLoading()"
+        >
+          @if (isLoading()) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            Iniciar Sesión
+          }
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

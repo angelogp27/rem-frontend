@@ -1,0 +1,34 @@
+import { User } from './user.model';
+
+/** Tipo de requisito */
+export type RequirementType = 'RF' | 'RNF';
+
+/** Estado del requisito (flujo de vida) */
+export type RequirementStatus = 'REGISTRADO' | 'EN_ANALISIS' | 'VALIDADO' | 'APROBADO';
+
+/** Prioridad del requisito */
+export type RequirementPriority = 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+
+/** Modelo de requisito */
+export interface Requirement {
+  id: string;
+  codigo: string;
+  tipo: RequirementType;
+  descripcion: string;
+  solicitante: User;
+  estado: RequirementStatus;
+  prioridad: RequirementPriority;
+  costoEstimado: number;
+  asignadoA?: User;
+  fechaCreacion: Date;
+}
+
+/** DTO para crear/editar requisito */
+export interface RequirementRequest {
+  tipo: RequirementType;
+  descripcion: string;
+  solicitanteId: string;
+  prioridad: RequirementPriority;
+  costoEstimado: number;
+  asignadoAId?: string;
+}

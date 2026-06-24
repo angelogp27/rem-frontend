@@ -1,0 +1,152 @@
+<div class="project-list-container">
+  <!-- Header -->
+  <div class="list-header">
+    <div class="header-title">
+      <h1>Proyectos</h1>
+      <p class="subtitle">Gestión de proyectos del sistema</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="openCreateDialog()" id="btn-create-project">
+      <mat-icon>add</mat-icon>
+      Nuevo Proyecto
+    </button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Buscar proyecto</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchControl" placeholder="Buscar por nombre o código..." />
+      @if (searchControl.value) {
+        <button matSuffix mat-icon-button (click)="searchControl.setValue('')">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Estado</mat-label>
+      <mat-select [formControl]="estadoFilter">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="ACTIVO">Activo</mat-option>
+        <mat-option value="PAUSADO">Pausado</mat-option>
+        <mat-option value="CERRADO">Cerrado</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Loading Spinner -->
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Cargando proyectos...</p>
+    </div>
+  }
+
+  <!-- Tabla -->
+  @if (!isLoading()) {
+    @if (dataSource.data.length === 0) {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">folder_off</mat-icon>
+        <h3>No hay proyectos registrados</h3>
+        <p>Crea tu primer proyecto para comenzar a gestionar requisitos.</p>
+        <button mat-flat-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          Crear Proyecto
+        </button>
+      </div>
+    } @else {
+      <div class="table-container mat-elevation-z2">
+        <table mat-table [dataSource]="dataSource" matSort>
+          <!-- Código -->
+          <ng-container matColumnDef="codigo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Código</th>
+            <td mat-cell *matCellDef="let project">
+              <span class="code-badge">{{ project.codigo }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Nombre -->
+          <ng-container matColumnDef="nombre">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+            <td mat-cell *matCellDef="let project">
+              <a [routerLink]="['/projects', project.id]" class="project-link">
+                {{ project.nombre }}
+              </a>
+            </td>
+          </ng-container>
+
+          <!-- Jefe de Proyecto -->
+          <ng-container matColumnDef="jefeProyecto">
+            <th mat-header-cell *matHeaderCellDef>Jefe de Proyecto</th>
+            <td mat-cell *matCellDef="let project">
+              {{ project.jefeProyecto?.username || '—' }}
+            </td>
+          </ng-container>
+
+          <!-- Analista -->
+          <ng-container matColumnDef="analista">
+            <th mat-header-cell *matHeaderCellDef>Analista</th>
+            <td mat-cell *matCellDef="let project">
+              {{ project.analista?.username || '—' }}
+            </td>
+          </ng-container>
+
+          <!-- Estado -->
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+            <td mat-cell *matCellDef="let project">
+              <span class="status-chip" [ngClass]="getEstadoClass(project.estado)">
+                {{ project.estado }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Fecha Creación -->
+          <ng-container matColumnDef="fechaCreacion">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
+            <td mat-cell *matCellDef="let project">
+              {{ project.fechaCreacion | date:'dd/MM/yyyy' }}
+            </td>
+          </ng-container>
+
+          <!-- Acciones -->
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let project">
+              <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Opciones">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <a mat-menu-item [routerLink]="['/projects', project.id]">
+                  <mat-icon>visibility</mat-icon>
+                  <span>Ver Detalle</span>
+                </a>
+                <button mat-menu-item (click)="openEditDialog(project)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Editar</span>
+                </button>
+                <button mat-menu-item (click)="deleteProject(project)" class="delete-action">
+                  <mat-icon color="warn">delete</mat-icon>
+                  <span>Eliminar</span>
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="totalElements"
+          [pageSize]="pageSize"
+          [pageIndex]="pageIndex"
+          [pageSizeOptions]="[5, 10, 20]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons>
+        </mat-paginator>
+      </div>
+    }
+  }
+</div>

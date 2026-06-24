@@ -1,0 +1,101 @@
+<div class="project-detail-container">
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Cargando detalles del proyecto...</p>
+    </div>
+  }
+
+  @if (!isLoading() && project()) {
+    <!-- Toolbar Header -->
+    <div class="detail-header">
+      <div class="header-content">
+        <button mat-icon-button (click)="goBack()" matTooltip="Volver">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="title-group">
+          <span class="code-badge">{{ project()?.codigo }}</span>
+          <h1>{{ project()?.nombre }}</h1>
+          <span class="status-chip" [ngClass]="getEstadoClass(project()?.estado)">
+            {{ project()?.estado }}
+          </span>
+        </div>
+      </div>
+      
+      <button mat-flat-button color="accent" class="export-btn" (click)="exportarERS()">
+        <mat-icon>file_download</mat-icon>
+        Exportar ERS
+      </button>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+      
+      <!-- Left Column: Detalles -->
+      <div class="info-column">
+        <mat-card class="info-card">
+          <mat-card-header>
+            <mat-card-title>Información del Proyecto</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="description">{{ project()?.descripcion }}</p>
+            <mat-divider></mat-divider>
+            <div class="meta-info">
+              <div class="meta-item">
+                <mat-icon>person</mat-icon>
+                <div class="meta-text">
+                  <span class="label">Jefe de Proyecto</span>
+                  <span class="value">{{ project()?.jefeProyecto?.username }}</span>
+                </div>
+              </div>
+              <div class="meta-item">
+                <mat-icon>engineering</mat-icon>
+                <div class="meta-text">
+                  <span class="label">Analista Asignado</span>
+                  <span class="value">{{ project()?.analista?.username }}</span>
+                </div>
+              </div>
+              <div class="meta-item">
+                <mat-icon>calendar_today</mat-icon>
+                <div class="meta-text">
+                  <span class="label">Fecha de Creación</span>
+                  <span class="value">{{ project()?.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Right Column: Tabs (Requisitos / Trazabilidad) -->
+      <div class="tabs-column">
+        <mat-card class="tabs-card">
+          <mat-tab-group animationDuration="0ms">
+            <!-- Pestaña 1: Requisitos -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">list_alt</mat-icon>
+                Requisitos
+              </ng-template>
+              <div class="tab-content">
+                <app-requirement-list [projectId]="project()!.id"></app-requirement-list>
+              </div>
+            </mat-tab>
+
+            <!-- Pestaña 2: Matriz de Trazabilidad -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">grid_on</mat-icon>
+                Trazabilidad
+              </ng-template>
+              <div class="tab-content">
+                 <app-traceability-matrix [projectId]="project()!.id"></app-traceability-matrix>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+        </mat-card>
+      </div>
+
+    </div>
+  }
+</div>
