@@ -1,0 +1,119 @@
+<div class="cr-container">
+  <div class="toolbar">
+    <h3>
+      <mat-icon>change_circle</mat-icon>
+      Change Control Board (CCB)
+    </h3>
+    <button mat-flat-button color="primary" (click)="openForm()" *ngIf="!showForm">
+      <mat-icon>add</mat-icon>
+      Nueva Solicitud de Cambio
+    </button>
+  </div>
+
+  <!-- Formulario inline para Nueva Solicitud -->
+  @if (showForm) {
+    <div class="inline-form">
+      <h4>Registrar Solicitud de Cambio</h4>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Requisito a Modificar</mat-label>
+          <mat-select [(ngModel)]="formData.requisitoId" required>
+            @for (req of requirements(); track req.id) {
+              <mat-option [value]="req.id">{{ req.codigo }} - {{ req.descripcion }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Justificación del Cambio</mat-label>
+          <textarea matInput [(ngModel)]="formData.justificacion" rows="3" required></textarea>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Impacto Técnico</mat-label>
+          <input matInput [(ngModel)]="formData.impactoTecnico" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Impacto en Negocio</mat-label>
+          <input matInput [(ngModel)]="formData.impactoNegocio" />
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Riesgos Asociados</mat-label>
+          <input matInput [(ngModel)]="formData.riesgos" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Esfuerzo Estimado (Horas/Días)</mat-label>
+          <input matInput [(ngModel)]="formData.esfuerzoEstimado" />
+        </mat-form-field>
+      </div>
+      <div class="form-actions">
+        <button mat-button (click)="cancelForm()">Cancelar</button>
+        <button mat-flat-button color="primary" (click)="saveChangeRequest()" [disabled]="!formData.requisitoId || !formData.justificacion">
+          Crear Solicitud
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  } @else {
+    @if (changeRequests().length === 0 && !showForm) {
+      <div class="empty-state">
+        <mat-icon>history</mat-icon>
+        <p>No hay solicitudes de cambio registradas.</p>
+        <button mat-stroked-button color="primary" (click)="openForm()">Registrar Cambio</button>
+      </div>
+    } @else if (changeRequests().length > 0) {
+      <table mat-table [dataSource]="changeRequests()" class="cr-table">
+        <ng-container matColumnDef="requisito">
+          <th mat-header-cell *matHeaderCellDef>Requisito</th>
+          <td mat-cell *matCellDef="let cr"><strong>{{ cr.requisito.codigo }}</strong></td>
+        </ng-container>
+        <ng-container matColumnDef="solicitante">
+          <th mat-header-cell *matHeaderCellDef>Solicitante</th>
+          <td mat-cell *matCellDef="let cr">{{ cr.solicitante.username }}</td>
+        </ng-container>
+        <ng-container matColumnDef="justificacion">
+          <th mat-header-cell *matHeaderCellDef>Justificación</th>
+          <td mat-cell *matCellDef="let cr" class="text-truncate" style="max-width: 250px;">{{ cr.justificacion }}</td>
+        </ng-container>
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let cr">
+            <span class="status-chip" [ngClass]="getEstadoClass(cr.estado)">{{ cr.estado }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <td mat-cell *matCellDef="let cr">{{ cr.fechaCreacion | date:'shortDate' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>CCB Acciones</th>
+          <td mat-cell *matCellDef="let cr">
+            <div class="action-buttons">
+              <button mat-icon-button color="primary" matTooltip="Analizar" (click)="changeStatus(cr, 'analyze')" *ngIf="cr.estado === 'PROPUESTO'">
+                <mat-icon>search</mat-icon>
+              </button>
+              <button mat-icon-button class="btn-success" matTooltip="Aprobar" (click)="changeStatus(cr, 'approve')" *ngIf="cr.estado === 'ANALIZADO' || cr.estado === 'PROPUESTO'">
+                <mat-icon>check_circle</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" matTooltip="Rechazar" (click)="changeStatus(cr, 'reject')" *ngIf="cr.estado !== 'APROBADO' && cr.estado !== 'RECHAZADO'">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    }
+  }
+</div>

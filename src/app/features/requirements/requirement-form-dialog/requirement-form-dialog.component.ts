@@ -58,6 +58,9 @@ export class RequirementFormDialogComponent implements OnInit {
     this.form = this.fb.group({
       tipo: [this.data.requirement?.tipo || 'RF', Validators.required],
       descripcion: [this.data.requirement?.descripcion || '', [Validators.required, Validators.minLength(10), Validators.maxLength(1000)]],
+      necesidadCubierta: [this.data.requirement?.necesidadCubierta || ''],
+      iteracionSprint: [this.data.requirement?.iteracionSprint || ''],
+      criteriosAceptacion: [this.data.requirement?.criteriosAceptacion || ''],
       prioridad: [this.data.requirement?.prioridad || 'MEDIA', Validators.required],
       costoEstimado: [this.data.requirement?.costoEstimado || 0, [Validators.required, Validators.min(0)]],
       asignadoAId: [this.data.requirement?.asignadoA?.id || ''],

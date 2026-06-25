@@ -1,0 +1,108 @@
+<div class="stakeholder-container">
+  <div class="toolbar">
+    <h3>
+      <mat-icon>groups</mat-icon>
+      Stakeholders del Proyecto
+    </h3>
+    <button mat-flat-button color="primary" (click)="openForm()" *ngIf="!showForm">
+      <mat-icon>person_add</mat-icon>
+      Nuevo Stakeholder
+    </button>
+  </div>
+
+  <!-- Formulario inline -->
+  @if (showForm) {
+    <div class="inline-form">
+      <h4>{{ editingId ? 'Editar' : 'Nuevo' }} Stakeholder</h4>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Nombre</mat-label>
+          <input matInput [(ngModel)]="formData.nombre" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Rol</mat-label>
+          <input matInput [(ngModel)]="formData.rol" placeholder="Ej: Product Owner, Usuario Final" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Organización</mat-label>
+          <input matInput [(ngModel)]="formData.organizacion" />
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Nivel de Influencia</mat-label>
+          <mat-select [(ngModel)]="formData.nivelInfluencia">
+            <mat-option value="BAJO">Bajo</mat-option>
+            <mat-option value="MEDIO">Medio</mat-option>
+            <mat-option value="ALTO">Alto</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Contacto</mat-label>
+          <input matInput [(ngModel)]="formData.contacto" placeholder="Email o teléfono" />
+        </mat-form-field>
+      </div>
+      <div class="form-actions">
+        <button mat-button (click)="cancelForm()">Cancelar</button>
+        <button mat-flat-button color="primary" (click)="saveStakeholder()" [disabled]="!formData.nombre || !formData.rol">
+          {{ editingId ? 'Actualizar' : 'Crear' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  } @else {
+    @if (stakeholders().length === 0 && !showForm) {
+      <div class="empty-state">
+        <mat-icon>groups</mat-icon>
+        <p>No hay stakeholders registrados.</p>
+        <button mat-stroked-button color="primary" (click)="openForm()">Agregar Stakeholder</button>
+      </div>
+    } @else if (stakeholders().length > 0) {
+      <table mat-table [dataSource]="stakeholders()" class="stakeholder-table">
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let s">{{ s.nombre }}</td>
+        </ng-container>
+        <ng-container matColumnDef="rol">
+          <th mat-header-cell *matHeaderCellDef>Rol</th>
+          <td mat-cell *matCellDef="let s">{{ s.rol }}</td>
+        </ng-container>
+        <ng-container matColumnDef="organizacion">
+          <th mat-header-cell *matHeaderCellDef>Organización</th>
+          <td mat-cell *matCellDef="let s">{{ s.organizacion || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nivelInfluencia">
+          <th mat-header-cell *matHeaderCellDef>Influencia</th>
+          <td mat-cell *matCellDef="let s">
+            <span class="influencia-chip" [ngClass]="'influencia-' + s.nivelInfluencia.toLowerCase()">
+              {{ getInfluenciaLabel(s.nivelInfluencia) }}
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="contacto">
+          <th mat-header-cell *matHeaderCellDef>Contacto</th>
+          <td mat-cell *matCellDef="let s">{{ s.contacto || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let s">
+            <button mat-icon-button (click)="openForm(s)" matTooltip="Editar">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteStakeholder(s)" matTooltip="Eliminar">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    }
+  }
+</div>

@@ -15,6 +15,9 @@ export interface Requirement {
   codigo: string;
   tipo: RequirementType;
   descripcion: string;
+  necesidadCubierta?: string;
+  iteracionSprint?: string;
+  criteriosAceptacion?: string;
   solicitante: User;
   estado: RequirementStatus;
   prioridad: RequirementPriority;
@@ -27,6 +30,9 @@ export interface Requirement {
 export interface RequirementRequest {
   tipo: RequirementType;
   descripcion: string;
+  necesidadCubierta?: string;
+  iteracionSprint?: string;
+  criteriosAceptacion?: string;
   solicitanteId: string;
   prioridad: RequirementPriority;
   costoEstimado: number;

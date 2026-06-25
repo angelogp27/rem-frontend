@@ -38,13 +38,31 @@
       }
     </mat-form-field>
 
+    <!-- Nuevos campos ERS -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Necesidad que Cubre</mat-label>
+      <textarea matInput formControlName="necesidadCubierta" rows="2" placeholder="¿Qué necesidad de negocio resuelve este requisito?"></textarea>
+    </mat-form-field>
+
     <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Iteración / Sprint</mat-label>
+        <input matInput formControlName="iteracionSprint" placeholder="Ej: Sprint 3" />
+      </mat-form-field>
+
       <mat-form-field appearance="outline" class="half-width">
         <mat-label>Costo Estimado ($)</mat-label>
         <span matTextPrefix>$&nbsp;</span>
         <input matInput type="number" formControlName="costoEstimado" min="0" step="100" />
       </mat-form-field>
+    </div>
 
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Criterios de Aceptación</mat-label>
+      <textarea matInput formControlName="criteriosAceptacion" rows="3" placeholder="- Dado que... Cuando... Entonces..."></textarea>
+    </mat-form-field>
+
+    <div class="form-row">
       <mat-form-field appearance="outline" class="half-width">
         <mat-label>Asignar Técnico (Opcional)</mat-label>
         <mat-select formControlName="asignadoAId">

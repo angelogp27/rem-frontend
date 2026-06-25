@@ -1,0 +1,101 @@
+<div class="validation-container">
+  <!-- Left Side: List -->
+  <div class="req-list-side">
+    <h3><mat-icon>list</mat-icon> Requisitos</h3>
+    @if (isLoadingList()) {
+      <div class="center-spinner"><mat-spinner diameter="30"></mat-spinner></div>
+    } @else {
+      <mat-nav-list>
+        @for (req of requirements(); track req.id) {
+          <a mat-list-item 
+             (click)="selectRequirement(req)" 
+             [class.active-item]="selectedReq()?.id === req.id">
+            <span matListItemTitle>{{ req.codigo }}</span>
+            <span matListItemLine class="text-truncate">{{ req.descripcion }}</span>
+          </a>
+        }
+        @if (requirements().length === 0) {
+          <p class="empty-text">No hay requisitos registrados en el proyecto.</p>
+        }
+      </mat-nav-list>
+    }
+  </div>
+
+  <!-- Right Side: Details -->
+  <div class="req-details-side">
+    @if (!selectedReq()) {
+      <div class="placeholder-module">
+        <mat-icon>verified</mat-icon>
+        <h3>Peer Review y Checklist de Validación</h3>
+        <p>Seleccione un requisito de la lista a la izquierda para iniciar su proceso de revisión y validación cruzada.</p>
+      </div>
+    } @else {
+      @if (isLoadingDetails()) {
+        <div class="center-spinner full-height"><mat-spinner diameter="40"></mat-spinner></div>
+      } @else {
+        <div class="details-header">
+          <h2>{{ selectedReq()?.codigo }}</h2>
+          <p class="req-desc">{{ selectedReq()?.descripcion }}</p>
+        </div>
+
+        <div class="validation-grid">
+          <!-- Peer Review -->
+          <mat-card class="review-card">
+            <mat-card-header>
+              <mat-card-title>Hilos de Discusión (Peer Review)</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="review-content">
+              <div class="comments-list">
+                @for (rev of reviews(); track rev.id) {
+                  <div class="comment-item">
+                    <div class="comment-header">
+                      <strong>{{ rev.usuario.username }}</strong>
+                      <span class="date">{{ rev.fechaCreacion | date:'short' }}</span>
+                    </div>
+                    <div class="comment-body">{{ rev.contenido }}</div>
+                  </div>
+                }
+                @if (reviews().length === 0) {
+                  <p class="empty-text">No hay comentarios de revisión para este requisito.</p>
+                }
+              </div>
+              <mat-divider></mat-divider>
+              <div class="add-comment">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Añadir comentario de revisión</mat-label>
+                  <textarea matInput [(ngModel)]="newReviewContent" rows="2"></textarea>
+                </mat-form-field>
+                <button mat-flat-button color="primary" (click)="addReview()" [disabled]="!newReviewContent.trim()">
+                  Comentar
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Checklist -->
+          <mat-card class="checklist-card">
+            <mat-card-header>
+              <mat-card-title>Checklist de Calidad</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="checklist-content">
+              <div class="check-list">
+                <mat-checkbox [(ngModel)]="esAtomico" color="primary"><strong>Atómico:</strong> Trata una sola necesidad.</mat-checkbox>
+                <mat-checkbox [(ngModel)]="esTestable" color="primary"><strong>Testable:</strong> Tiene criterios de aceptación claros.</mat-checkbox>
+                <mat-checkbox [(ngModel)]="esFactible" color="primary"><strong>Factible:</strong> Es técnicamente realizable dentro del presupuesto.</mat-checkbox>
+                <mat-checkbox [(ngModel)]="noAmbiguo" color="primary"><strong>No Ambiguo:</strong> Tiene una sola interpretación posible.</mat-checkbox>
+                <mat-checkbox [(ngModel)]="esCompleto" color="primary"><strong>Completo:</strong> Describe el comportamiento en todos los escenarios.</mat-checkbox>
+              </div>
+              <mat-form-field appearance="outline" class="full-width margin-top">
+                <mat-label>Observaciones de Validación</mat-label>
+                <textarea matInput [(ngModel)]="observaciones" rows="3"></textarea>
+              </mat-form-field>
+              <button mat-flat-button color="accent" class="full-width" (click)="saveChecklist()">
+                Guardar Checklist
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+    }
+  </div>
+</div>

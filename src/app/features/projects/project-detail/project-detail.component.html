@@ -67,29 +67,55 @@
         </mat-card>
       </div>
 
-      <!-- Right Column: Tabs (Requisitos / Trazabilidad) -->
+      <!-- Right Column: 4 Módulos en Pestañas -->
       <div class="tabs-column">
         <mat-card class="tabs-card">
           <mat-tab-group animationDuration="0ms">
-            <!-- Pestaña 1: Requisitos -->
+            <!-- Módulo 1: Captura -->
             <mat-tab>
               <ng-template mat-tab-label>
-                <mat-icon class="tab-icon">list_alt</mat-icon>
-                Requisitos
+                <mat-icon class="tab-icon">edit_note</mat-icon>
+                Captura
               </ng-template>
               <div class="tab-content">
+                <app-stakeholder-list [projectId]="project()!.id"></app-stakeholder-list>
+                <mat-divider></mat-divider>
                 <app-requirement-list [projectId]="project()!.id"></app-requirement-list>
               </div>
             </mat-tab>
 
-            <!-- Pestaña 2: Matriz de Trazabilidad -->
+            <!-- Módulo 2: Especificación -->
             <mat-tab>
               <ng-template mat-tab-label>
-                <mat-icon class="tab-icon">grid_on</mat-icon>
-                Trazabilidad
+                <mat-icon class="tab-icon">description</mat-icon>
+                Especificación
               </ng-template>
               <div class="tab-content">
-                 <app-traceability-matrix [projectId]="project()!.id"></app-traceability-matrix>
+                <app-ers-editor [projectId]="project()!.id"></app-ers-editor>
+                <mat-divider></mat-divider>
+                <app-traceability-matrix [projectId]="project()!.id"></app-traceability-matrix>
+              </div>
+            </mat-tab>
+
+            <!-- Módulo 3: Validación -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">verified</mat-icon>
+                Validación
+              </ng-template>
+              <div class="tab-content">
+                <app-requirement-validation [projectId]="project()!.id"></app-requirement-validation>
+              </div>
+            </mat-tab>
+
+            <!-- Módulo 4: Gestión de Cambios -->
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <mat-icon class="tab-icon">change_circle</mat-icon>
+                Gestión de Cambios
+              </ng-template>
+              <div class="tab-content">
+                <app-change-request-list [projectId]="project()!.id"></app-change-request-list>
               </div>
             </mat-tab>
           </mat-tab-group>

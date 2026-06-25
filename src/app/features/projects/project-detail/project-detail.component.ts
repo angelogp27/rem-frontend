@@ -14,6 +14,10 @@ import type { Project } from '../../../core/models';
 
 import { RequirementListComponent } from '../../requirements/requirement-list/requirement-list.component';
 import { TraceabilityMatrixComponent } from '../../requirements/traceability-matrix/traceability-matrix.component';
+import { StakeholderListComponent } from '../../capture/stakeholder-list/stakeholder-list.component';
+import { ErsEditorComponent } from '../../specification/ers-editor/ers-editor.component';
+import { RequirementValidationComponent } from '../../validation/requirement-validation/requirement-validation.component';
+import { ChangeRequestListComponent } from '../../change-management/change-request-list/change-request-list.component';
 
 @Component({
   selector: 'app-project-detail',
@@ -30,6 +34,10 @@ import { TraceabilityMatrixComponent } from '../../requirements/traceability-mat
     MatTabsModule,
     RequirementListComponent,
     TraceabilityMatrixComponent,
+    StakeholderListComponent,
+    ErsEditorComponent,
+    RequirementValidationComponent,
+    ChangeRequestListComponent,
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.css',
