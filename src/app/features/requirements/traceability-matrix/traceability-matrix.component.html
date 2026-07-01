@@ -32,19 +32,36 @@
             </td>
           </ng-container>
 
-          <!-- Asignado A -->
-          <ng-container matColumnDef="asignadoA">
-            <th mat-header-cell *matHeaderCellDef> Técnico Asignado </th>
+          <!-- Stakeholders -->
+          <ng-container matColumnDef="stakeholders">
+            <th mat-header-cell *matHeaderCellDef> Stakeholders </th>
             <td mat-cell *matCellDef="let row">
-              <strong>{{ row.username }}</strong>
+              {{ row.stakeholders }}
             </td>
           </ng-container>
 
-          <!-- Fecha -->
-          <ng-container matColumnDef="fechaAsignacion">
-            <th mat-header-cell *matHeaderCellDef> Fecha Asignación </th>
+          <!-- Asignado A -->
+          <ng-container matColumnDef="asignadoA">
+            <th mat-header-cell *matHeaderCellDef> Desarrollador Asignado </th>
             <td mat-cell *matCellDef="let row">
-              {{ row.fechaAsignacion | date:'medium' }}
+              <span [class.unassigned]="row.username === 'Sin Asignar'">
+                {{ row.username }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Caso de Uso -->
+          <ng-container matColumnDef="casoUso">
+            <th mat-header-cell *matHeaderCellDef> Caso de Uso (Ceremonia) </th>
+            <td mat-cell *matCellDef="let row">
+              @if (row.nivelCeremonia) {
+                <span class="ceremony-badge" [class.high]="row.nivelCeremonia === 'ALTA'" [class.low]="row.nivelCeremonia === 'BAJA'">
+                  {{ row.nivelCeremonia }}
+                </span>
+                <span class="cu-name">{{ row.casoUso }}</span>
+              } @else {
+                <span class="no-cu">Sin Caso de Uso</span>
+              }
             </td>
           </ng-container>
 

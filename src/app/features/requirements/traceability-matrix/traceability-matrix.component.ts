@@ -11,9 +11,11 @@ interface TraceabilityMatrix {
   requisitoId: string;
   codigoRequisito: string;
   descripcionRequisito: string;
-  usuarioId: string;
-  username: string;
-  fechaAsignacion: string;
+  usuarioId?: string;
+  username?: string;
+  stakeholders?: string;
+  nivelCeremonia?: string;
+  casoUso?: string;
 }
 
 @Component({
@@ -37,7 +39,7 @@ export class TraceabilityMatrixComponent implements OnInit {
 
   readonly isLoading = signal(true);
   readonly dataSource = signal<TraceabilityMatrix[]>([]);
-  readonly displayedColumns = ['codigoRequisito', 'descripcionRequisito', 'asignadoA', 'fechaAsignacion'];
+  readonly displayedColumns = ['codigoRequisito', 'descripcionRequisito', 'stakeholders', 'asignadoA', 'casoUso'];
 
   ngOnInit(): void {
     this.loadMatrix();
@@ -49,7 +51,19 @@ export class TraceabilityMatrixComponent implements OnInit {
     this.projectService.getTraceabilityMatrix(this.projectId()).subscribe({
       next: (response: any) => {
         if (response.success && response.data) {
-          this.dataSource.set(response.data);
+          const mappedData: TraceabilityMatrix[] = response.data.map((req: any) => ({
+            requisitoId: req.id,
+            codigoRequisito: req.codigo,
+            descripcionRequisito: req.descripcion,
+            usuarioId: req.asignadoA?.id,
+            username: req.asignadoA?.username || 'Sin Asignar',
+            stakeholders: req.stakeholders?.length > 0 
+                ? req.stakeholders.map((s: any) => s.nombre).join(', ') 
+                : 'Ninguno',
+            nivelCeremonia: req.nivelCeremonia,
+            casoUso: req.detallesCasoUso ? (req.detallesCasoUso.nombre || 'Caso de Uso') : 'Sin CU'
+          }));
+          this.dataSource.set(mappedData);
         }
         this.isLoading.set(false);
       },

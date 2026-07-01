@@ -1,0 +1,9 @@
+mat-dialog-content { padding-top: 16px; position: relative; }
+.loading-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.7); z-index: 10; display: flex; align-items: center; justify-content: center; }
+.ceremony-selector { margin-bottom: 24px; padding: 16px; background-color: #f5f5f5; border-radius: 8px; }
+.ceremony-selector p { margin: 0 0 8px 0; font-weight: 500; }
+mat-radio-group { display: flex; gap: 16px; }
+.use-case-form { display: flex; flex-direction: column; }
+.row { display: flex; gap: 16px; }
+.half { flex: 1; }
+textarea { resize: vertical; }

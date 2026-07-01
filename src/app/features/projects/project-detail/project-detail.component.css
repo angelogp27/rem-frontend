@@ -66,12 +66,11 @@
 .chip-pausado { background: #fff3e0; color: #e65100; }
 .chip-cerrado { background: #fce4ec; color: #c62828; }
 
-/* Grid */
+/* Layout flex column instead of grid */
 .content-grid {
-  display: grid;
-  grid-template-columns: 350px 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  align-items: start;
 }
 
 /* Info Card */
@@ -87,10 +86,11 @@
 }
 
 .meta-info {
-  margin-top: 24px;
+  margin-top: 16px;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 32px;
 }
 
 .meta-item {
@@ -190,9 +190,4 @@
   font-style: italic;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-}
+

@@ -42,3 +42,15 @@
 
 .action-buttons { display: flex; gap: 4px; }
 .btn-success { color: #2e7d32; }
+
+.toolbar-right { display: flex; align-items: center; gap: 8px; }
+
+/* Bayesian Risk Badges */
+.risk-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 16px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+}
+.risk-high { background: #ffcdd2; color: #b71c1c; }
+.risk-medium { background: #fff9c4; color: #f57f17; }
+.risk-low { background: #c8e6c9; color: #1b5e20; }
+.risk-unknown { background: #e0e0e0; color: #616161; }

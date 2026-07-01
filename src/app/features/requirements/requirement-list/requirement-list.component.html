@@ -139,6 +139,11 @@
                   <span>Historial</span>
                 </button>
                 <mat-divider></mat-divider>
+                <button mat-menu-item (click)="openUseCaseEditor(req)">
+                  <mat-icon>description</mat-icon>
+                  <span>Especificar Caso de Uso</span>
+                </button>
+                <mat-divider></mat-divider>
                 <button mat-menu-item (click)="deleteRequirement(req)" class="delete-action">
                   <mat-icon color="warn">delete</mat-icon>
                   <span>Eliminar</span>

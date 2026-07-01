@@ -16,6 +16,7 @@ export interface ChangeRequest {
   riesgos?: string;
   esfuerzoEstimado?: string;
   estado: ChangeRequestStatus;
+  probabilidadRiesgo?: number;
   revisadoPor?: User;
   fechaCreacion: Date;
 }

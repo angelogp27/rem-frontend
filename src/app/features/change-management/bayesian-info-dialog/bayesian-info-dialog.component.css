@@ -1,0 +1,170 @@
+﻿.title-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+  color: #7c4dff;
+}
+
+.intro-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 24px;
+}
+
+/* Network Graph */
+.network-graph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.evidence-nodes {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 180px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.node:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.evidence-node {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: 2px solid #90caf9;
+}
+
+.node-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.evidence-node .node-icon { color: #1565c0; }
+.target-node .node-icon { color: #e65100; }
+
+.node-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+}
+
+.node-detail {
+  font-size: 11px;
+  color: #666;
+  max-width: 200px;
+}
+
+/* Arrows */
+.arrows-container {
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+}
+
+.arrow {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(to bottom, #90caf9, #ff6d00);
+  border-radius: 2px;
+  position: relative;
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #ff6d00;
+}
+
+/* Target Node */
+.target-node-container {
+  display: flex;
+  justify-content: center;
+}
+
+.target-node {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border: 2px solid #ffb74d;
+  min-width: 280px;
+}
+
+/* Risk Scale */
+.result-scale {
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.scale-segment {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.scale-low { background: #c8e6c9; color: #1b5e20; }
+.scale-medium { background: #fff9c4; color: #f57f17; }
+.scale-high { background: #ffcdd2; color: #b71c1c; }
+
+/* Formula Box */
+.formula-box {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border-left: 4px solid #7c4dff;
+}
+
+.formula-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+.formula-box code {
+  display: block;
+  padding: 12px;
+  background: #263238;
+  color: #80cbc4;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  overflow-x: auto;
+}
+
+.formula-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+}

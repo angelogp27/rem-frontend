@@ -63,3 +63,9 @@ table {
   font-size: 13px;
   color: #555;
 }
+.unassigned { color: #888; font-style: italic; }
+.ceremony-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-right: 8px; }
+.ceremony-badge.high { background-color: #e3f2fd; color: #1976d2; }
+.ceremony-badge.low { background-color: #e8f5e9; color: #388e3c; }
+.cu-name { font-weight: 500; }
+.no-cu { color: #aaa; font-style: italic; }

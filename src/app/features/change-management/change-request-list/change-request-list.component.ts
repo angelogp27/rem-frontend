@@ -9,10 +9,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog } from '@angular/material/dialog';
 import { ChangeRequestService, ChangeRequest, ChangeRequestRequest } from '../../../core/services/change-request.service';
 import { RequirementService } from '../../../core/services/requirement.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Requirement } from '../../../core/models';
+import { BayesianInfoDialogComponent } from '../bayesian-info-dialog/bayesian-info-dialog.component';
 
 @Component({
   selector: 'app-change-request-list',
@@ -27,6 +30,7 @@ import { Requirement } from '../../../core/models';
     MatInputModule,
     MatSelectModule,
     MatProgressSpinnerModule,
+    MatTooltipModule,
   ],
   templateUrl: './change-request-list.component.html',
   styleUrl: './change-request-list.component.css',
@@ -38,6 +42,7 @@ export class ChangeRequestListComponent implements OnInit {
   private readonly reqService = inject(RequirementService);
   private readonly authService = inject(AuthService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
 
   readonly isLoading = signal(true);
   readonly changeRequests = signal<ChangeRequest[]>([]);
@@ -133,5 +138,18 @@ export class ChangeRequestListComponent implements OnInit {
       'RECHAZADO': 'cr-rechazado'
     };
     return map[estado] || '';
+  }
+
+  getRiskClass(prob: number): string {
+    if (prob >= 70) return 'risk-high';
+    if (prob >= 40) return 'risk-medium';
+    return 'risk-low';
+  }
+
+  openBayesianInfo(): void {
+    this.dialog.open(BayesianInfoDialogComponent, {
+      width: '750px',
+      maxHeight: '90vh'
+    });
   }
 }

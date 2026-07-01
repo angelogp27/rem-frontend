@@ -1,8 +1,8 @@
-<div class="ers-container">
+﻿<div class="ers-container">
   <div class="ers-header">
     <h2>
       <mat-icon>description</mat-icon>
-      Documento ERS (Markdown)
+      Documento ERS
     </h2>
     <div class="ers-actions">
       <button mat-flat-button color="primary" (click)="saveErs()" [disabled]="isSaving()">
@@ -22,27 +22,12 @@
       <p>Cargando documento ERS...</p>
     </div>
   } @else {
-    <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="ers-tabs">
-      <mat-tab label="Editor">
-        <div class="editor-wrapper">
-          <textarea
-            class="markdown-editor"
-            [(ngModel)]="ersMarkdown"
-            placeholder="Escriba el contenido ERS en formato Markdown..."
-            spellcheck="false"
-          ></textarea>
-        </div>
-      </mat-tab>
-      <mat-tab label="Vista Previa">
-        <div class="preview-wrapper">
-          <div class="markdown-preview" [innerHTML]="ersMarkdown"></div>
-          <p class="preview-note">
-            <mat-icon>info</mat-icon>
-            La vista previa muestra el contenido en texto plano. 
-            El formato Markdown completo se aplicará al exportar.
-          </p>
-        </div>
-      </mat-tab>
-    </mat-tab-group>
+    <div class="editor-wrapper">
+      <quill-editor 
+        [(ngModel)]="ersMarkdown" 
+        placeholder="Escriba el contenido de la Especificacion de Requisitos (ERS)..."
+        [styles]="{height: '600px', backgroundColor: 'white'}">
+      </quill-editor>
+    </div>
   }
 </div>

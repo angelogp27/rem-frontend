@@ -1,0 +1,68 @@
+﻿<h2 mat-dialog-title>
+  <mat-icon class="title-icon">psychology</mat-icon>
+  Red Bayesiana - Prediccion de Riesgos
+</h2>
+
+<mat-dialog-content>
+  <p class="intro-text">
+    El sistema utiliza una <strong>Red Bayesiana (Naive Bayes)</strong> para calcular
+    automaticamente la probabilidad de riesgo de cada Solicitud de Cambio.
+    A continuacion se muestra como funciona:
+  </p>
+
+  <!-- Grafico Visual de la Red Bayesiana -->
+  <div class="network-graph">
+    <div class="evidence-nodes">
+      <div class="node evidence-node">
+        <div class="node-icon"><mat-icon>priority_high</mat-icon></div>
+        <div class="node-label">Prioridad del Requisito</div>
+        <div class="node-detail">BAJA=10% | MEDIA=30% | ALTA=65% | CRITICA=85%</div>
+      </div>
+      <div class="node evidence-node">
+        <div class="node-icon"><mat-icon>description</mat-icon></div>
+        <div class="node-label">Nivel de Ceremonia</div>
+        <div class="node-detail">ALTA=25% | BAJA=50% | Sin Especificar=75%</div>
+      </div>
+      <div class="node evidence-node">
+        <div class="node-icon"><mat-icon>groups</mat-icon></div>
+        <div class="node-label">Stakeholders Involucrados</div>
+        <div class="node-detail">0=20% | 1-2=40% | 3+=70%</div>
+      </div>
+    </div>
+
+    <!-- Flechas -->
+    <div class="arrows-container">
+      <div class="arrow"></div>
+      <div class="arrow"></div>
+      <div class="arrow"></div>
+    </div>
+
+    <!-- Nodo Objetivo -->
+    <div class="target-node-container">
+      <div class="node target-node">
+        <div class="node-icon"><mat-icon>warning</mat-icon></div>
+        <div class="node-label">Probabilidad de Riesgo</div>
+        <div class="node-detail">P(Riesgo | Evidencia) via Teorema de Bayes</div>
+      </div>
+    </div>
+
+    <!-- Resultado Visual -->
+    <div class="result-scale">
+      <div class="scale-segment scale-low">0-39% Bajo</div>
+      <div class="scale-segment scale-medium">40-69% Medio</div>
+      <div class="scale-segment scale-high">70-100% Alto</div>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <h4>Formula Aplicada (Naive Bayes):</h4>
+    <code>P(Riesgo | E1, E2, E3) = P(R) * P(E1|R) * P(E2|R) * P(E3|R) / Z</code>
+    <p class="formula-note">
+      Donde Z es el factor de normalizacion y E1, E2, E3 son las evidencias observadas del requisito.
+    </p>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-flat-button mat-dialog-close color="primary">Entendido</button>
+</mat-dialog-actions>

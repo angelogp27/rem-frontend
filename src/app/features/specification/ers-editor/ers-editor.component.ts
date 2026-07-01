@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTabsModule } from '@angular/material/tabs';
+import { QuillModule } from 'ngx-quill';
 import { ErsService } from '../../../core/services/ers.service';
 
 @Component({
@@ -18,6 +19,7 @@ import { ErsService } from '../../../core/services/ers.service';
     MatIconModule,
     MatProgressSpinnerModule,
     MatTabsModule,
+    QuillModule,
   ],
   templateUrl: './ers-editor.component.html',
   styleUrl: './ers-editor.component.css',
@@ -31,7 +33,6 @@ export class ErsEditorComponent implements OnInit {
   readonly isLoading = signal(true);
   readonly isSaving = signal(false);
   ersMarkdown = '';
-  selectedTabIndex = 0;
 
   ngOnInit(): void {
     this.loadErs();

@@ -1,4 +1,5 @@
 import { User } from './user.model';
+import { Stakeholder } from '../services/stakeholder.service';
 
 /** Tipo de requisito */
 export type RequirementType = 'RF' | 'RNF';
@@ -23,6 +24,9 @@ export interface Requirement {
   prioridad: RequirementPriority;
   costoEstimado: number;
   asignadoA?: User;
+  nivelCeremonia?: 'ALTA' | 'BAJA';
+  detallesCasoUso?: any;
+  stakeholders?: Stakeholder[];
   fechaCreacion: Date;
 }
 
@@ -37,4 +41,6 @@ export interface RequirementRequest {
   prioridad: RequirementPriority;
   costoEstimado: number;
   asignadoAId?: string;
+  nivelCeremonia?: 'ALTA' | 'BAJA';
+  detallesCasoUso?: any;
 }

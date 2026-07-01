@@ -4,10 +4,15 @@
       <mat-icon>change_circle</mat-icon>
       Change Control Board (CCB)
     </h3>
-    <button mat-flat-button color="primary" (click)="openForm()" *ngIf="!showForm">
+    <div class="toolbar-right">
+      <button mat-icon-button matTooltip="Como funciona la Red Bayesiana" (click)="openBayesianInfo()">
+        <mat-icon>info_outline</mat-icon>
+      </button>
+      <button mat-flat-button color="primary" (click)="openForm()" *ngIf="!showForm">
       <mat-icon>add</mat-icon>
       Nueva Solicitud de Cambio
-    </button>
+      </button>
+    </div>
   </div>
 
   <!-- Formulario inline para Nueva Solicitud -->
@@ -88,6 +93,18 @@
           <th mat-header-cell *matHeaderCellDef>Estado</th>
           <td mat-cell *matCellDef="let cr">
             <span class="status-chip" [ngClass]="getEstadoClass(cr.estado)">{{ cr.estado }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="riesgo">
+          <th mat-header-cell *matHeaderCellDef>Riesgo IA</th>
+          <td mat-cell *matCellDef="let cr">
+            @if (cr.probabilidadRiesgo != null) {
+              <span class="risk-badge" [ngClass]="getRiskClass(cr.probabilidadRiesgo)">
+                {{ cr.probabilidadRiesgo }}%
+              </span>
+            } @else {
+              <span class="risk-badge risk-unknown">N/A</span>
+            }
           </td>
         </ng-container>
         <ng-container matColumnDef="fecha">

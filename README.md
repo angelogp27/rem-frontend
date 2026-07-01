@@ -153,11 +153,12 @@ El sistema utiliza **JWT (JSON Web Tokens)** para autenticación:
 |---|---|---|
 | 🔑 **Login** | ✅ Completo | Formulario con validación, recordarme, toggle password |
 | 📊 **Dashboard** | ✅ Base | Estadísticas, accesos rápidos |
-| 📁 **Proyectos** | 🔲 Placeholder | CRUD de proyectos |
-| 📝 **Requisitos** | 🔲 Pendiente | CRUD, cambio de estado, asignación |
-| 🔗 **Trazabilidad** | 🔲 Pendiente | Matriz cruzada requisitos ↔ usuarios |
-| 📜 **Historial** | 🔲 Pendiente | Cambios cronológicos con diff |
-| 📄 **Exportar ERS** | 🔲 Pendiente | Generación documento DOCX (IEEE 830) |
+| 📁 **Proyectos** | ✅ Completo | CRUD de proyectos, editor de especificación ERS |
+| 📝 **Requisitos** | ✅ Completo | CRUD, cambio de estado, asignación, nivel de ceremonia (Alta/Baja), especificación JSON dinámica |
+| 🔗 **Trazabilidad** | ✅ Completo | Matriz de dependencias y relación con stakeholders |
+| 📜 **Historial** | ✅ Completo | Cambios cronológicos inmutables de auditoría |
+| 📄 **Exportar ERS** | ✅ Completo | Editor de texto enriquecido (Quill) y generación DOCX en navegador (html-docx-js) |
+| 🔄 **CCB (Cambios)** | ✅ Completo | Motor de evaluación de riesgos impulsado por **Red Bayesiana Naive** |
 | 👤 **Perfil** | 🔲 Pendiente | Editar datos, cambiar contraseña |
 
 ---

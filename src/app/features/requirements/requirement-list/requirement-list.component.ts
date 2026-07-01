@@ -19,6 +19,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { RequirementService } from '../../../core/services/requirement.service';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { RequirementFormDialogComponent } from '../requirement-form-dialog/requirement-form-dialog.component';
+import { UseCaseEditorComponent } from '../../specification/use-case-editor/use-case-editor.component';
 import type { Requirement, Project } from '../../../core/models';
 
 @Component({
@@ -142,6 +143,21 @@ export class RequirementListComponent implements OnInit {
       if (result) {
         this.loadRequirements();
         this.snackBar.open('Requisito actualizado exitosamente', 'OK', { duration: 3000, panelClass: 'snackbar-success' });
+      }
+    });
+  }
+
+  openUseCaseEditor(requirement: Requirement): void {
+    const dialogRef = this.dialog.open(UseCaseEditorComponent, {
+      width: '800px',
+      maxHeight: '90vh',
+      disableClose: true,
+      data: { projectId: this.projectId(), requirement }
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loadRequirements();
       }
     });
   }

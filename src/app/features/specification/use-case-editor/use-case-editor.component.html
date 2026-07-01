@@ -1,0 +1,139 @@
+<p>use-case-editor works!</p>
+<h2 mat-dialog-title>Especificación de Caso de Uso</h2>
+<mat-dialog-content>
+  @if (isLoading) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+
+  <div class="ceremony-selector">
+    <p>Nivel de Ceremonia:</p>
+    <mat-radio-group [value]="currentCeremony" (change)="onCeremonyChange($event)">
+      <mat-radio-button value="BAJA">Baja Ceremonia (Breve)</mat-radio-button>
+      <mat-radio-button value="ALTA">Alta Ceremonia (Detallado)</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <form [formGroup]="form" class="use-case-form">
+    @if (currentCeremony === 'BAJA') {
+      <mat-form-field appearance="outline">
+        <mat-label>ID</mat-label>
+        <input matInput formControlName="id" />
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre (Verbo + Complemento)</mat-label>
+        <input matInput formControlName="nombre" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Objetivo</mat-label>
+        <textarea matInput formControlName="objetivo" rows="2"></textarea>
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Actor Principal</mat-label>
+          <input matInput formControlName="actorPrincipal" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Actores Secundarios</mat-label>
+          <input matInput formControlName="actoresSecundarios" />
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Precondición</mat-label>
+        <textarea matInput formControlName="precondicion" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Flujo Básico</mat-label>
+        <textarea matInput formControlName="flujoBasico" rows="4"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Postcondición</mat-label>
+        <textarea matInput formControlName="postcondicion" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Excepciones (Opcional)</mat-label>
+        <textarea matInput formControlName="excepciones" rows="2"></textarea>
+      </mat-form-field>
+    } @else {
+      <mat-form-field appearance="outline">
+        <mat-label>Identificación (ID, Nombre, Versión, Actores)</mat-label>
+        <textarea matInput formControlName="identificacion" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Propósito</mat-label>
+        <textarea matInput formControlName="proposito" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Disparador (Trigger)</mat-label>
+        <input matInput formControlName="disparador" />
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Precondiciones</mat-label>
+          <textarea matInput formControlName="precondiciones" rows="2"></textarea>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Garantías Mínimas</mat-label>
+          <textarea matInput formControlName="garantiasMinimas" rows="2"></textarea>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Garantías de Éxito</mat-label>
+        <textarea matInput formControlName="garantiasExito" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Flujo Principal</mat-label>
+        <textarea matInput formControlName="flujoPrincipal" rows="4"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Flujos Alternativos</mat-label>
+        <textarea matInput formControlName="flujosAlternativos" rows="4"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Excepciones</mat-label>
+        <textarea matInput formControlName="excepciones" rows="3"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Reglas de Negocio</mat-label>
+        <textarea matInput formControlName="reglasNegocio" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Requisitos Especiales (Métricas RNF)</mat-label>
+        <textarea matInput formControlName="requisitosEspeciales" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Notas y Comentarios</mat-label>
+        <textarea matInput formControlName="notasComentarios" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Historial de Cambios</mat-label>
+        <textarea matInput formControlName="historialCambios" rows="2"></textarea>
+      </mat-form-field>
+    }
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="onSubmit()" [disabled]="isLoading || form.invalid">
+    Guardar
+  </button>
+</mat-dialog-actions>
