@@ -54,17 +54,24 @@ export class ErsEditorComponent implements OnInit {
     });
   }
 
-  saveErs(): void {
+  saveErs(isSync = false): void {
     this.isSaving.set(true);
     this.ersService.saveErs(this.projectId(), this.ersMarkdown).subscribe({
-      next: () => {
+      next: (res) => {
+        if (res.success && res.data && res.data.ersMarkdown) {
+          this.ersMarkdown = res.data.ersMarkdown;
+        }
         this.isSaving.set(false);
-        this.snackBar.open('ERS guardado exitosamente', 'Cerrar', { duration: 3000 });
+        this.snackBar.open(isSync ? 'Requisitos sincronizados correctamente' : 'ERS guardado correctamente', 'Cerrar', { duration: 3000 });
       },
       error: () => {
         this.isSaving.set(false);
         this.snackBar.open('Error al guardar ERS', 'Cerrar', { duration: 3000 });
       },
     });
+  }
+
+  syncErs(): void {
+    this.saveErs(true);
   }
 }

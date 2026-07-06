@@ -21,10 +21,10 @@
   color: inherit;
 }
 
-.brand-icon {
-  font-size: 28px;
-  width: 28px;
-  height: 28px;
+.brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
 }
 
 .spacer {

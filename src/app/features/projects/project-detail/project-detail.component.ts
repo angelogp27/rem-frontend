@@ -98,7 +98,7 @@ export class ProjectDetailComponent implements OnInit {
   }
 
   goBack(): void {
-    this.location.back();
+    this.router.navigate(['/dashboard']);
   }
 
   getEstadoClass(estado?: string): string {

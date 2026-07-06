@@ -3,7 +3,7 @@ export interface User {
   id: string;
   username: string;
   email: string;
-  rol: 'ANALISTA' | 'JEFE_PROYECTO' | 'TECNICO';
+  rol: 'ANALISTA' | 'JEFE_PROYECTO' | 'TECNICO' | 'STAKEHOLDER';
   activo: boolean;
 }
 

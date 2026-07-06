@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -12,7 +12,8 @@ import { diff_match_patch as DiffMatchPatch } from 'diff-match-patch';
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './change-history.html',
-  styleUrls: ['./change-history.css']
+  styleUrls: ['./change-history.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class ChangeHistoryComponent implements OnInit {
   private route = inject(ActivatedRoute);
@@ -70,10 +71,44 @@ export class ChangeHistoryComponent implements OnInit {
             sorted.push(initialVersion);
           }
           
-          this.versions.set(sorted);
-          if (sorted.length > 0) {
-            this.selectedVersionId.set(sorted[0].id);
-          }
+          this.crService.getChangeRequests(this.projectId()).subscribe({
+            next: (crRes: any) => {
+              if (crRes.success && crRes.data) {
+                const reqCRs = crRes.data.content.filter((cr: any) => 
+                  cr.requisitoId === this.requirementId() && 
+                  (cr.estado === 'PROPUESTO' || cr.estado === 'ANALIZADO')
+                );
+                
+                reqCRs.forEach((cr: any) => {
+                  const req = this.requirement();
+                  const snapJson = JSON.stringify({
+                    texto_anterior: req?.descripcion || '',
+                    texto_nuevo: cr.textoPropuesto || ''
+                  });
+                  sorted.unshift({
+                    id: cr.id,
+                    requisitoId: cr.requisitoId,
+                    version: 'Pendiente',
+                    snapshotJson: snapJson,
+                    changeRequestJustificacion: cr.justificacion,
+                    changeRequestEstado: cr.estado,
+                    creadoPorNombre: cr.solicitante?.username || 'Usuario',
+                    fechaCreacion: cr.fechaCreacion
+                  });
+                });
+              }
+              this.versions.set(sorted);
+              if (sorted.length > 0) {
+                this.selectedVersionId.set(sorted[0].id);
+              }
+            },
+            error: () => {
+              this.versions.set(sorted);
+              if (sorted.length > 0) {
+                this.selectedVersionId.set(sorted[0].id);
+              }
+            }
+          });
         }
       }
     });

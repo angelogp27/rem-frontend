@@ -12,6 +12,7 @@ export interface ChangeRequest {
   codigoRequisito: string;
   solicitante: User;
   justificacion: string;
+  textoPropuesto?: string;
   impactoTecnico?: string;
   impactoNegocio?: string;
   riesgos?: string;

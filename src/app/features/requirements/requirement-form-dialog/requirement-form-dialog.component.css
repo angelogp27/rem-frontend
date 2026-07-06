@@ -4,6 +4,28 @@
   color: #1976d2;
 }
 
+.criteria-container {
+  margin-bottom: 16px;
+}
+
+.criteria-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.criteria-header mat-label {
+  font-weight: 500;
+  color: var(--reqora-text);
+}
+
+.criteria-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
 .full-width {
   width: 100%;
   margin-bottom: 8px;

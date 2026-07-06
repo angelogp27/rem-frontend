@@ -67,10 +67,26 @@
       </mat-form-field>
     </div>
 
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Criterios de Aceptación</mat-label>
-      <textarea matInput formControlName="criteriosAceptacion" rows="3" placeholder="- Dado que... Cuando... Entonces..."></textarea>
-    </mat-form-field>
+    <div class="criteria-container">
+      <div class="criteria-header">
+        <mat-label>Criterios de Aceptación</mat-label>
+        <button mat-button type="button" color="primary" (click)="addCriterio()">
+          <mat-icon>add</mat-icon> Añadir Criterio
+        </button>
+      </div>
+      <div formArrayName="criteriosAceptacion" class="criteria-list">
+        @for (crit of criterios.controls; track $index; let i = $index) {
+          <div class="criteria-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <input matInput [formControlName]="i" placeholder="Ej: Dado que... Cuando... Entonces..." />
+            </mat-form-field>
+            <button mat-icon-button type="button" color="warn" (click)="removeCriterio(i)" [disabled]="criterios.length === 1">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
 
     <div class="form-row">
       <mat-form-field appearance="outline" class="half-width">
@@ -79,6 +95,26 @@
           <mat-option value="">-- Sin asignar --</mat-option>
           @for (tec of tecnicos(); track tec.id) {
             <mat-option [value]="tec.id">{{ tec.username }} ({{ tec.email }})</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Usuario Solicitante</mat-label>
+        <mat-select formControlName="solicitanteId">
+          @for (sh of solicitantes(); track sh.id) {
+            <mat-option [value]="sh.id">{{ sh.username }} ({{ sh.email }})</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Stakeholders del Proyecto (Afectados)</mat-label>
+        <mat-select formControlName="stakeholderIds" multiple>
+          @for (sh of stakeholders(); track sh.id) {
+            <mat-option [value]="sh.id">{{ sh.nombre }} ({{ sh.rol }})</mat-option>
           }
         </mat-select>
       </mat-form-field>

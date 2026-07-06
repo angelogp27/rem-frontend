@@ -1,10 +1,14 @@
-﻿<div class="ers-container">
+<div class="ers-container">
   <div class="ers-header">
     <h2>
       <mat-icon>description</mat-icon>
       Documento ERS
     </h2>
     <div class="ers-actions">
+      <button mat-stroked-button color="accent" (click)="syncErs()" [disabled]="isSaving()" style="margin-right: 8px;">
+        <mat-icon>sync</mat-icon>
+        Sincronizar Requisitos
+      </button>
       <button mat-flat-button color="primary" (click)="saveErs()" [disabled]="isSaving()">
         @if (isSaving()) {
           <mat-spinner diameter="18"></mat-spinner>

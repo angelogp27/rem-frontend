@@ -75,7 +75,8 @@ export class ValidationWizardRunComponent implements OnInit {
 
   selectRequirement(req: ValidationSessionReqResponse) {
     this.selectedReq.set(req);
-    this.criteriaChecked = new Array(req.criteriosAceptacion?.length || 0).fill(false);
+    const isApproved = req.estadoValidacion === 'APPROVED';
+    this.criteriaChecked = new Array(req.criteriosAceptacion?.length || 0).fill(isApproved);
     this.observaciones = req.observaciones || '';
   }
 
