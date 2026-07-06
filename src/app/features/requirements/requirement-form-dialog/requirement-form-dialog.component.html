@@ -10,10 +10,26 @@
       <mat-form-field appearance="outline" class="half-width">
         <mat-label>Tipo de Requisito</mat-label>
         <mat-select formControlName="tipo" [disabled]="isEditMode">
-          <mat-option value="RF">Funcional (RF)</mat-option>
-          <mat-option value="RNF">No Funcional (RNF)</mat-option>
+          @if (data.defaultType === 'BR') {
+            <mat-option value="BR">Regla de Negocio (BR)</mat-option>
+            <mat-option value="IE">Interfaz Externa (IE)</mat-option>
+          } @else {
+            <mat-option value="RF">Funcional (RF)</mat-option>
+            <mat-option value="RNF">No Funcional (RNF)</mat-option>
+          }
         </mat-select>
       </mat-form-field>
+
+      @if (form.get('tipo')?.value === 'RNF') {
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Categoría RNF</mat-label>
+          <mat-select formControlName="subTipoRnf">
+            <mat-option value="RNF_RENDIMIENTO">Rendimiento</mat-option>
+            <mat-option value="RNF_DISENO">Diseño</mat-option>
+            <mat-option value="RNF_CALIDAD">Calidad</mat-option>
+          </mat-select>
+        </mat-form-field>
+      }
 
       <mat-form-field appearance="outline" class="half-width">
         <mat-label>Prioridad</mat-label>
@@ -48,12 +64,6 @@
       <mat-form-field appearance="outline" class="half-width">
         <mat-label>Iteración / Sprint</mat-label>
         <input matInput formControlName="iteracionSprint" placeholder="Ej: Sprint 3" />
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="half-width">
-        <mat-label>Costo Estimado ($)</mat-label>
-        <span matTextPrefix>$&nbsp;</span>
-        <input matInput type="number" formControlName="costoEstimado" min="0" step="100" />
       </mat-form-field>
     </div>
 

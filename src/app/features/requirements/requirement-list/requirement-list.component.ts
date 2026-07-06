@@ -1,5 +1,6 @@
 import { Component, inject, input, signal, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
@@ -18,6 +19,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 import { RequirementService } from '../../../core/services/requirement.service';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { RequirementDetailsDialogComponent } from '../requirement-details-dialog/requirement-details-dialog.component';
 import { RequirementFormDialogComponent } from '../requirement-form-dialog/requirement-form-dialog.component';
 import { UseCaseEditorComponent } from '../../specification/use-case-editor/use-case-editor.component';
 import type { Requirement, Project } from '../../../core/models';
@@ -27,6 +29,7 @@ import type { Requirement, Project } from '../../../core/models';
   standalone: true,
   imports: [
     CommonModule,
+    RouterModule,
     ReactiveFormsModule,
     MatTableModule,
     MatPaginatorModule,
@@ -117,11 +120,11 @@ export class RequirementListComponent implements OnInit {
     this.loadRequirements();
   }
 
-  openCreateDialog(): void {
+  openCreateDialog(defaultType?: string): void {
     const dialogRef = this.dialog.open(RequirementFormDialogComponent, {
       width: '700px',
       disableClose: true,
-      data: { projectId: this.projectId() }
+      data: { projectId: this.projectId(), defaultType }
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -143,6 +146,16 @@ export class RequirementListComponent implements OnInit {
       if (result) {
         this.loadRequirements();
         this.snackBar.open('Requisito actualizado exitosamente', 'OK', { duration: 3000, panelClass: 'snackbar-success' });
+      }
+    });
+  }
+
+  openDetailsDialog(requirement: Requirement): void {
+    this.dialog.open(RequirementDetailsDialogComponent, {
+      width: '700px',
+      data: {
+        requirement,
+        projectId: this.projectId()
       }
     });
   }
@@ -219,5 +232,18 @@ export class RequirementListComponent implements OnInit {
       'APROBADO': 'estado-aprobado',
     };
     return map[estado] || '';
+  }
+
+  formatTipo(tipo: string): string {
+    switch (tipo) {
+      case 'RF': return 'Funcional';
+      case 'RNF': return 'No Funcional (Genérico)';
+      case 'RNF_RENDIMIENTO': return 'Rendimiento';
+      case 'RNF_DISENO': return 'Diseño';
+      case 'RNF_CALIDAD': return 'Calidad';
+      case 'BR': return 'Regla de Negocio';
+      case 'IE': return 'Interfaz Externa';
+      default: return tipo;
+    }
   }
 }

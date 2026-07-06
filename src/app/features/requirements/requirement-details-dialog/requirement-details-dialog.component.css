@@ -1,0 +1,113 @@
+.dialog-content {
+  padding-top: 16px;
+  min-height: 400px;
+  max-height: 60vh;
+}
+
+.tab-pane {
+  padding: 20px 0;
+}
+
+.header-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.code-badge {
+  background-color: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-chip, .prio-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.chip-registrado { background-color: #e3f2fd; color: #1565c0; }
+.chip-analisis { background-color: #fff3e0; color: #e65100; }
+.chip-validado { background-color: #e8f5e9; color: #2e7d32; }
+.chip-aprobado { background-color: #e8f5e9; color: #1b5e20; }
+
+.prio-baja { background-color: #f5f5f5; color: #616161; }
+.prio-media { background-color: #fffde7; color: #fbc02d; }
+.prio-alta { background-color: #fbe9e7; color: #d84315; }
+.prio-critica { background-color: #ffebee; color: #c62828; }
+
+.detail-section {
+  margin-bottom: 24px;
+}
+
+.detail-section h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--mat-sys-primary);
+  margin-bottom: 8px;
+}
+
+.detail-section p {
+  color: var(--mat-sys-on-surface);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+  background-color: var(--mat-sys-surface-variant);
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.history-item {
+  height: auto !important;
+  padding: 16px 0 !important;
+}
+
+.history-author {
+  font-weight: 500;
+}
+
+.history-tag {
+  margin-left: 8px;
+  color: var(--mat-sys-primary);
+  font-size: 0.85rem;
+}
+
+.history-just {
+  margin-top: 4px;
+  color: var(--mat-sys-on-surface-variant);
+}

@@ -1,0 +1,178 @@
+<div class="wizard-run-container">
+  @if (isLoading()) {
+    <div class="loading"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (showCompletedScreen()) {
+    <!-- Completed Screen -->
+    <div class="completed-screen">
+      <mat-icon class="completed-icon">task_alt</mat-icon>
+      <h1>Sesion Completada</h1>
+      <p>Todos los requisitos han sido revisados.</p>
+
+      <div class="completed-summary">
+        <div class="completed-stat approved">
+          <mat-icon>check_circle</mat-icon>
+          <span>{{ session()?.requisitos?.length ? (session()!.requisitos | slice:0).length : 0 }} revisados</span>
+        </div>
+      </div>
+
+      <div class="completed-list">
+        @for (req of session()?.requisitos; track req.requisitoId) {
+          <div class="completed-item">
+            @if (req.estadoValidacion === 'APPROVED') {
+              <mat-icon class="status-approved">check_circle</mat-icon>
+            } @else {
+              <mat-icon class="status-rejected">cancel</mat-icon>
+            }
+            <span class="completed-code">{{ req.codigo }}</span>
+            <span class="completed-title">{{ req.titulo }}</span>
+            <span class="completed-status" [class.approved]="req.estadoValidacion === 'APPROVED'" [class.rejected]="req.estadoValidacion === 'REJECTED'">
+              {{ req.estadoValidacion === 'APPROVED' ? 'Aprobado' : 'Rechazado' }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <button mat-flat-button class="finish-btn" (click)="onFinish()">
+        <mat-icon>arrow_back</mat-icon> Volver al Historial
+      </button>
+    </div>
+  } @else {
+    <!-- Active Session -->
+    <div class="top-bar">
+      <button mat-icon-button class="back-btn" (click)="onGoBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h2 class="session-title">{{ session()?.titulo }}</h2>
+
+      <div class="progress-section">
+        <span class="progress-text">Requisito {{ currentIndex }} de {{ session()?.requisitos?.length }} ({{ progressPercentage }}%)</span>
+        <mat-progress-bar mode="determinate" [value]="progressPercentage" class="progress-bar"></mat-progress-bar>
+      </div>
+
+      <button mat-stroked-button class="pause-btn" (click)="pauseSession()">
+        <mat-icon>pause</mat-icon> Pausar Sesion
+      </button>
+    </div>
+
+    <div class="main-layout">
+      <!-- Left sidebar -->
+      <div class="sidebar-left">
+        <h3 class="sidebar-title">Requisitos</h3>
+        <div class="req-nav-list">
+          @for (req of session()?.requisitos; track req.requisitoId) {
+            <div class="nav-item"
+                 [class.active]="selectedReq()?.requisitoId === req.requisitoId"
+                 (click)="selectRequirement(req)">
+              <div class="status-icon">
+                @if (req.estadoValidacion === 'APPROVED') {
+                  <mat-icon class="status-approved">check_circle</mat-icon>
+                } @else if (req.estadoValidacion === 'REJECTED') {
+                  <mat-icon class="status-rejected">cancel</mat-icon>
+                } @else {
+                  <mat-icon class="status-pending">radio_button_unchecked</mat-icon>
+                }
+              </div>
+              <span class="nav-code">{{ req.codigo }}:</span>
+              <span class="nav-title">{{ req.titulo }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Center content -->
+      <div class="center-content">
+        @if (selectedReq()) {
+          <mat-card class="req-detail-card">
+            <mat-card-content>
+              <div class="req-header">
+                <span class="req-badge">{{ selectedReq()?.codigo }}</span>
+                <h1>{{ selectedReq()?.titulo }}</h1>
+              </div>
+
+              <div class="section-block">
+                <h3>Descripcion</h3>
+                <p>{{ selectedReq()?.descripcion }}</p>
+              </div>
+
+              <div class="section-block">
+                <h3>Criterios de Aceptacion</h3>
+                @if (selectedReq()?.criteriosAceptacion?.length) {
+                  <div class="criteria-list">
+                    @for (crit of selectedReq()!.criteriosAceptacion; track $index; let i = $index) {
+                      <div class="criteria-item" [class.checked]="criteriaChecked[i]">
+                        <mat-checkbox [checked]="criteriaChecked[i]"
+                                      (change)="toggleCriteria(i, $event.checked)"
+                                      [disabled]="selectedReq()?.estadoValidacion !== 'PENDING'"
+                                      color="primary"></mat-checkbox>
+                        <span class="criteria-text">{{ crit }}</span>
+                      </div>
+                    }
+                  </div>
+                  @if (!allCriteriaChecked && selectedReq()?.estadoValidacion === 'PENDING') {
+                    <p class="criteria-warning">
+                      <mat-icon>info</mat-icon>
+                      Marca todos los criterios para poder aprobar este requisito.
+                    </p>
+                  }
+                } @else {
+                  <p class="empty-state">No hay criterios de aceptacion detallados.</p>
+                }
+              </div>
+
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+
+      <!-- Right sidebar -->
+      <div class="sidebar-right">
+        <h3 class="sidebar-title">Decision</h3>
+
+        @if (selectedReq()?.estadoValidacion === 'PENDING') {
+          <div class="decision-actions">
+            <button mat-flat-button class="btn-approve"
+                    [disabled]="isSubmitting() || !allCriteriaChecked"
+                    (click)="submitDecision('APPROVED')">
+              <mat-icon>check</mat-icon> Aprobar y Siguiente
+            </button>
+
+            <div class="divider-text">
+              <span>o</span>
+            </div>
+
+            <button mat-stroked-button class="btn-reject"
+                    [disabled]="isSubmitting()"
+                    (click)="submitDecision('REJECTED')">
+              <mat-icon>error_outline</mat-icon> Observar / Rechazar
+            </button>
+          </div>
+
+          <div class="observation-box">
+            <span class="obs-label">Observacion <span class="required">*</span></span>
+            <mat-form-field appearance="outline" class="full-width">
+              <textarea matInput rows="5" placeholder="Motivo del rechazo u observacion..."
+                        [(ngModel)]="observaciones"></textarea>
+            </mat-form-field>
+            <span class="obs-hint">(Obligatorio si rechaza)</span>
+          </div>
+        } @else {
+          <div class="already-decided">
+            @if (selectedReq()?.estadoValidacion === 'APPROVED') {
+              <mat-icon class="decided-icon approved">check_circle</mat-icon>
+              <p>Este requisito ya fue <strong>aprobado</strong>.</p>
+            } @else {
+              <mat-icon class="decided-icon rejected">cancel</mat-icon>
+              <p>Este requisito fue <strong>rechazado</strong>.</p>
+              @if (selectedReq()?.observaciones) {
+                <div class="obs-display">
+                  <strong>Observacion:</strong>
+                  <p>{{ selectedReq()?.observaciones }}</p>
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

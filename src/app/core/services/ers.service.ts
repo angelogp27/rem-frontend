@@ -20,6 +20,13 @@ export class ErsService {
     );
   }
 
+  /** Descargar el documento ERS en formato DOCX desde el backend */
+  downloadErsDocx(projectId: string): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/projects/${projectId}/export-ers`, {
+      responseType: 'blob'
+    });
+  }
+
   /** Guardar el documento ERS en Markdown */
   saveErs(projectId: string, ersMarkdown: string): Observable<ApiResponse<ErsData>> {
     return this.http.put<ApiResponse<ErsData>>(

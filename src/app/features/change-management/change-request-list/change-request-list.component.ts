@@ -1,6 +1,7 @@
 import { Component, inject, signal, input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
@@ -23,6 +24,7 @@ import { BayesianInfoDialogComponent } from '../bayesian-info-dialog/bayesian-in
   imports: [
     CommonModule,
     FormsModule,
+    RouterModule,
     MatButtonModule,
     MatIconModule,
     MatTableModule,
@@ -48,18 +50,7 @@ export class ChangeRequestListComponent implements OnInit {
   readonly changeRequests = signal<ChangeRequest[]>([]);
   readonly requirements = signal<Requirement[]>([]);
 
-  showForm = false;
-  formData: ChangeRequestRequest = {
-    requisitoId: '',
-    solicitanteId: '',
-    justificacion: '',
-    impactoTecnico: '',
-    impactoNegocio: '',
-    riesgos: '',
-    esfuerzoEstimado: ''
-  };
-
-  displayedColumns = ['requisito', 'solicitante', 'justificacion', 'estado', 'fecha', 'acciones'];
+  displayedColumns = ['requisito', 'solicitante', 'justificacion', 'estado', 'riesgo', 'fecha', 'acciones'];
 
   ngOnInit(): void {
     this.loadData();
@@ -81,35 +72,6 @@ export class ChangeRequestListComponent implements OnInit {
       next: (res) => {
         if (res.success && res.data) this.requirements.set(res.data.content);
       }
-    });
-  }
-
-  openForm(): void {
-    const user = this.authService.getUser();
-    this.formData = {
-      requisitoId: '',
-      solicitanteId: user ? user.id : '',
-      justificacion: '',
-      impactoTecnico: '',
-      impactoNegocio: '',
-      riesgos: '',
-      esfuerzoEstimado: ''
-    };
-    this.showForm = true;
-  }
-
-  cancelForm(): void {
-    this.showForm = false;
-  }
-
-  saveChangeRequest(): void {
-    this.crService.createChangeRequest(this.projectId(), this.formData.requisitoId, this.formData).subscribe({
-      next: () => {
-        this.snackBar.open('Solicitud de cambio creada', 'Cerrar', { duration: 3000 });
-        this.showForm = false;
-        this.loadData();
-      },
-      error: () => this.snackBar.open('Error al crear solicitud', 'Cerrar', { duration: 3000 })
     });
   }
 

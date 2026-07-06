@@ -1,0 +1,120 @@
+<div class="history-container">
+  @if (requirement()) {
+    <header class="history-header">
+      <div class="title-left">
+        <button (click)="goBack()" style="background: transparent; border: none; cursor: pointer; font-size: 24px; color: #64748b; margin-right: 8px;" title="Volver al proyecto">
+          ←
+        </button>
+        <span class="icon">↺</span>
+        <div class="title-text">
+          <h1>Historial de Cambios y Línea Base</h1>
+          <div class="subtitle">
+            <span class="badge badge-req">{{requirement()?.codigo}}</span>
+            <span class="dot-separator">•</span>
+            <span class="req-title">Sistema de Pagos Alternativos</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="title-right">
+        <div class="active-baseline-badge">
+          Versión Actual: v2.0 (Línea Base Activa)
+        </div>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <!-- Timeline Sidebar -->
+      <aside class="timeline-sidebar">
+        <h2>Línea de Tiempo</h2>
+        <div class="timeline">
+          @for (v of versions(); track v.id) {
+            <div class="timeline-item" [class.active]="selectedVersionId() === v.id" (click)="selectVersion(v.id)">
+              <div class="timeline-dot" 
+                   [class.baseline]="v.changeRequestEstado && (v.changeRequestEstado.toUpperCase().includes('LÍNEA BASE') || v.changeRequestEstado.toUpperCase().includes('LINEA BASE'))"
+                   [class.rejected]="v.changeRequestEstado && v.changeRequestEstado.toUpperCase().includes('RECHAZADO')">
+              </div>
+              <div class="timeline-content">
+                <div class="v-title">{{v.version}} ({{(v.changeRequestEstado || '').split('/')[0]}})</div>
+                <div class="v-date">{{v.fechaCreacion | date:'dd/MM/yyyy'}}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </aside>
+
+      <!-- Audit Log Table -->
+      <main class="audit-main">
+        <div class="section-header">
+          <h2>Registro de Auditoría</h2>
+        </div>
+        
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Versión</th>
+              <th>Fecha</th>
+              <th>Autor</th>
+              <th>Origen/Motivo</th>
+              <th>Estado</th>
+              <th>Diferencial (Diff)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of versions(); track v.id) {
+              <tr [class.selected]="selectedVersionId() === v.id" (click)="selectVersion(v.id)">
+                <td class="bold">{{v.version}}</td>
+                <td>{{v.fechaCreacion | date:'dd/MM/yyyy'}}</td>
+                <td>{{v.creadoPorNombre}}</td>
+                <td>{{v.changeRequestJustificacion}}</td>
+                <td>
+                  <span class="status-badge"
+                        [class.baseline]="v.changeRequestEstado && (v.changeRequestEstado.toUpperCase().includes('LÍNEA BASE') || v.changeRequestEstado.toUpperCase().includes('LINEA BASE'))"
+                        [class.rejected]="v.changeRequestEstado && v.changeRequestEstado.toUpperCase().includes('RECHAZADO')">
+                    <span class="status-dot"></span> {{v.changeRequestEstado}}
+                  </span>
+                </td>
+                <td class="action-cell">
+                  <a href="javascript:void(0)" class="link-diff">Ver cambios</a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- Diff Section -->
+    <div class="diff-section">
+      <div class="diff-header">
+        <div class="diff-title">
+          <span class="icon">→</span> Vista de Diferencias (Diff) - v1.1 vs v2.0
+        </div>
+      </div>
+      
+      <div class="diff-viewer">
+        <div class="diff-pane">
+          <div class="pane-header removed">
+            Texto Propuesto (v1.1) <span class="badge badge-rfc">RFC-02</span>
+          </div>
+          <div class="pane-body">
+            <div class="line-num">1</div>
+            <div class="line-content" [innerHTML]="getDiffHtml(getPropuestoTexto(), getActualTexto(), 'old')">
+            </div>
+          </div>
+        </div>
+        
+        <div class="diff-pane">
+          <div class="pane-header added">
+            Texto Actual (v2.0) <span class="badge badge-success">Acta #05</span>
+          </div>
+          <div class="pane-body">
+            <div class="line-num">1</div>
+            <div class="line-content" [innerHTML]="getDiffHtml(getPropuestoTexto(), getActualTexto(), 'new')">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

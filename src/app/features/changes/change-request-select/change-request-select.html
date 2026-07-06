@@ -1,0 +1,32 @@
+<div class="rfc-select-container">
+  <header class="select-header">
+      <div style="margin-bottom: 16px;">
+        <button mat-icon-button (click)="goBack()" style="background: #f1f5f9; border: none; cursor: pointer; padding: 8px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #64748b;">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+      </div>
+      <h2>
+        <mat-icon style="vertical-align: middle; margin-right: 8px; color: #3b82f6;">add_circle</mat-icon>
+        Nueva Solicitud de Cambio
+      </h2>
+      <p class="subtitle">Seleccione el requisito al que desea aplicar un cambio.</p>
+    </header>
+
+  @if (isLoading()) {
+    <div class="loading">Cargando requisitos...</div>
+  } @else {
+    <div class="req-grid">
+      @for (req of requirements(); track req.id) {
+        <div class="req-card" (click)="selectRequirement(req)" [ngClass]="req.estado.toLowerCase()">
+          <div class="card-header">
+            <span class="req-code">{{ req.codigo }}</span>
+            <span class="badge" [ngClass]="req.estado.toLowerCase()">{{ req.estado }}</span>
+          </div>
+          <p class="req-desc">{{ req.descripcion }}</p>
+        </div>
+      } @empty {
+        <div class="empty-state">No hay requisitos disponibles en este proyecto.</div>
+      }
+    </div>
+  }
+</div>

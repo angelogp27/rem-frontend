@@ -1,0 +1,383 @@
+.history-container {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title-left .icon {
+  font-size: 24px;
+  color: #64748b;
+  background: #f1f5f9;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.title-text h1 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-req {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.active-baseline-badge {
+  padding: 8px 16px;
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Timeline */
+.timeline-sidebar {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.timeline-sidebar h2 {
+  font-size: 16px;
+  margin: 0 0 20px 0;
+  color: #1e293b;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 12px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 12px;
+  left: 16px;
+  width: 2px;
+  background-color: #e2e8f0;
+  z-index: 1;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #cbd5e1;
+  margin-top: 4px;
+}
+
+.timeline-dot.baseline {
+  border-color: #10b981;
+  background: #10b981;
+}
+
+.timeline-dot.rejected {
+  border-color: #94a3b8;
+}
+
+.timeline-content .v-title {
+  font-weight: 600;
+  color: #334155;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.timeline-content .v-date {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.timeline-item.active .v-title {
+  color: #0f172a;
+}
+
+/* Audit Table */
+.audit-main {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 16px;
+  margin: 0;
+  color: #1e293b;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.audit-table th {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.audit-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  color: #334155;
+}
+
+.audit-table tr:hover td {
+  background-color: #f8fafc;
+}
+.audit-table tr.selected td {
+  background-color: #f1f5f9;
+}
+
+.bold {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.status-badge.baseline {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.link-diff {
+  color: #3b82f6;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.link-diff:hover {
+  text-decoration: underline;
+}
+
+/* Diff Viewer Section */
+.diff-section {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.diff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.diff-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diff-toggles {
+  display: flex;
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #64748b;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toggle-btn.active {
+  background: white;
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.diff-viewer {
+  display: flex;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.diff-pane {
+  flex: 1;
+  border-right: 1px solid #e2e8f0;
+}
+.diff-pane:last-child {
+  border-right: none;
+}
+
+.pane-header {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pane-header.removed {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.pane-header.added {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.badge-rfc {
+  background: #e2e8f0;
+  color: #475569;
+}
+.badge-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pane-body {
+  display: flex;
+  background: white;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.line-num {
+  padding: 12px 8px;
+  color: #94a3b8;
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  text-align: right;
+  min-width: 32px;
+  user-select: none;
+}
+
+.line-content {
+  padding: 12px 16px;
+  color: #334155;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+.highlight-removed {
+  background: #fecaca;
+  color: #991b1b;
+  text-decoration: line-through;
+  padding: 2px 0;
+}
+
+.highlight-added {
+  background: #bbf7d0;
+  color: #166534;
+  padding: 2px 0;
+}

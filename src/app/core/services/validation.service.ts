@@ -1,72 +1,66 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ApiResponse, User } from '../models';
+import { Observable } from 'rxjs';
 
-export interface ComentarioReview {
-  id: string;
+export interface ValidationSessionCreateRequest {
+  requisitoIds: string[];
+  correosReviewers: string[];
+}
+
+export interface ValidationDecisionRequest {
+  decision: string;
+  observaciones: string;
+}
+
+export interface ValidationSessionReqResponse {
   requisitoId: string;
-  usuario: User;
-  contenido: string;
-  fechaCreacion: Date;
+  codigo: string;
+  titulo: string;
+  descripcion: string;
+  criteriosAceptacion: string[];
+  estadoValidacion: string;
+  observaciones: string;
 }
 
-export interface ComentarioReviewRequest {
-  usuarioId: string;
-  contenido: string;
-}
-
-export interface ChecklistValidacion {
+export interface ValidationSessionResponse {
   id: string;
-  requisitoId: string;
-  evaluador: User;
-  esAtomico: boolean;
-  esTestable: boolean;
-  esFactible: boolean;
-  noAmbiguo: boolean;
-  esCompleto: boolean;
-  observaciones?: string;
+  proyectoId: string;
+  titulo: string;
+  estado: string;
+  fechaCreacion: string;
+  reviewers: string[];
+  requisitos: ValidationSessionReqResponse[];
 }
 
-export interface ChecklistValidacionRequest {
-  evaluadorId: string;
-  esAtomico: boolean;
-  esTestable: boolean;
-  esFactible: boolean;
-  noAmbiguo: boolean;
-  esCompleto: boolean;
-  observaciones?: string;
-}
-
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class ValidationService {
-  private readonly http = inject(HttpClient);
-  private readonly apiUrl = environment.apiUrl;
+  private http = inject(HttpClient);
+  private apiUrl = environment.apiUrl;
 
-  // --- Peer Review ---
-  getReviews(requisitoId: string): Observable<ApiResponse<ComentarioReview[]>> {
-    return this.http.get<ApiResponse<ComentarioReview[]>>(
-      `${this.apiUrl}/requirements/${requisitoId}/validation/reviews`
-    );
+  createSession(projectId: string, req: ValidationSessionCreateRequest): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/projects/${projectId}/validation-sessions`, req);
   }
 
-  addReview(requisitoId: string, req: ComentarioReviewRequest): Observable<ApiResponse<ComentarioReview>> {
-    return this.http.post<ApiResponse<ComentarioReview>>(
-      `${this.apiUrl}/requirements/${requisitoId}/validation/reviews`, req
-    );
+  listSessions(projectId: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/projects/${projectId}/validation-sessions`);
   }
 
-  // --- Checklist ---
-  getChecklist(requisitoId: string, evaluadorId: string): Observable<ApiResponse<ChecklistValidacion>> {
-    return this.http.get<ApiResponse<ChecklistValidacion>>(
-      `${this.apiUrl}/requirements/${requisitoId}/validation/checklist?evaluadorId=${evaluadorId}`
-    );
+  getSession(sessionId: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/validation-sessions/${sessionId}`);
   }
 
-  saveChecklist(requisitoId: string, req: ChecklistValidacionRequest): Observable<ApiResponse<ChecklistValidacion>> {
-    return this.http.put<ApiResponse<ChecklistValidacion>>(
-      `${this.apiUrl}/requirements/${requisitoId}/validation/checklist`, req
-    );
+  submitDecision(sessionId: string, reqId: string, req: ValidationDecisionRequest): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/validation-sessions/${sessionId}/requirements/${reqId}/decision`, req);
+  }
+
+  pauseSession(sessionId: string): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/validation-sessions/${sessionId}/pause`, {});
+  }
+
+  deleteSession(sessionId: string): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/validation-sessions/${sessionId}`);
   }
 }

@@ -13,7 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class SidebarComponent {
   readonly menuItems = [
-    { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
+    { label: 'Panel', icon: 'dashboard', route: '/dashboard' },
     { label: 'Proyectos', icon: 'folder', route: '/projects' },
     { label: 'Exportar ERS', icon: 'description', route: '/export' },
   ];

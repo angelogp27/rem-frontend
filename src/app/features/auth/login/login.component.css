@@ -1,64 +1,111 @@
-.login-wrapper {
+.login-split-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--reqora-bg);
+}
+
+.login-left {
+  flex: 6;
+  background-image: url('/img/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.login-left::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.login-right {
+  flex: 4;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 50%, #1a237e 100%);
-  padding: 16px;
+  background-color: #ffffff;
+  padding: 40px;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+  z-index: 10;
 }
 
-.login-card {
+.login-form-container {
   width: 100%;
-  max-width: 420px;
-  padding: 32px 24px;
-  border-radius: 16px !important;
+  max-width: 400px;
 }
 
 .login-header {
   text-align: center;
-  width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
 }
 
-.login-logo {
-  font-size: 56px;
-  width: 56px;
-  height: 56px;
-  color: var(--mat-sys-primary);
-  margin-bottom: 8px;
+.logo-wrapper {
+  margin-bottom: 30px;
 }
 
-.login-header h1 {
-  margin: 8px 0 4px;
-  font-size: 1.5rem;
+.logo-title {
+  color: var(--reqora-primary);
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.logo-subtitle {
+  color: var(--reqora-text);
+  font-size: 1.1rem;
   font-weight: 600;
+  margin: 4px 0 0;
+  letter-spacing: 1px;
+}
+
+.login-header h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 4px;
+  color: var(--reqora-text);
 }
 
 .subtitle {
-  color: var(--mat-sys-on-surface-variant);
-  font-size: 0.9rem;
+  color: var(--reqora-text-muted);
+  font-size: 0.95rem;
   margin: 0;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 16px;
 }
 
 .full-width {
   width: 100%;
 }
 
-.remember-me {
-  margin-bottom: 16px;
+.remember-container {
+  margin-bottom: 8px;
 }
 
 .login-button {
-  height: 48px;
+  height: 52px;
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.5px;
+  border-radius: 26px;
+  background-color: #d32f2f !important;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.login-button mat-icon {
+  margin-right: 8px;
 }
 
 .error-banner {
@@ -77,4 +124,23 @@
   font-size: 20px;
   width: 20px;
   height: 20px;
+}
+
+/* Custom Input overrides for a cleaner look */
+::ng-deep .custom-input .mdc-notched-outline__leading,
+::ng-deep .custom-input .mdc-notched-outline__notch,
+::ng-deep .custom-input .mdc-notched-outline__trailing {
+  border-color: #e0e0e0 !important;
+}
+
+::ng-deep .custom-input:hover .mdc-notched-outline__leading,
+::ng-deep .custom-input:hover .mdc-notched-outline__notch,
+::ng-deep .custom-input:hover .mdc-notched-outline__trailing {
+  border-color: #bdbdbd !important;
+}
+
+::ng-deep .custom-input.mat-focused .mdc-notched-outline__leading,
+::ng-deep .custom-input.mat-focused .mdc-notched-outline__notch,
+::ng-deep .custom-input.mat-focused .mdc-notched-outline__trailing {
+  border-color: #d32f2f !important;
 }

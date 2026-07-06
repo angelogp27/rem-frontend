@@ -19,3 +19,20 @@ export interface ProjectRequest {
   jefeProyectoId: string;
   analistaId: string;
 }
+
+export interface ProjectStatsDto {
+  id: string;
+  codigo: string;
+  nombre: string;
+  totalRequirements: number;
+  approvedRequirements: number;
+  pendingRequirements: number;
+}
+
+export interface DashboardStatsResponse {
+  totalProjects: number;
+  totalRequirements: number;
+  approvedRequirements: number;
+  pendingRequirements: number;
+  projects: ProjectStatsDto[];
+}

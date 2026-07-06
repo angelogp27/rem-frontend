@@ -1,9 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
-import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
-import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
 import { filter, map } from 'rxjs';
 
 @Component({
@@ -12,9 +10,7 @@ import { filter, map } from 'rxjs';
   imports: [
     CommonModule,
     RouterOutlet,
-    MatSidenavModule,
     NavbarComponent,
-    SidebarComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

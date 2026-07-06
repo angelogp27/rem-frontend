@@ -1,15 +1,21 @@
-<div class="login-wrapper">
-  <mat-card class="login-card" appearance="outlined">
-    <mat-card-header>
-      <div class="login-header">
-        <!-- TODO: Reemplazar con logo oficial del proyecto -->
-        <mat-icon class="login-logo">assignment</mat-icon>
-        <h1>Requirement Management</h1>
-        <p class="subtitle">Sistema de Gestión de Requisitos</p>
-      </div>
-    </mat-card-header>
+<div class="login-split-container">
+  <!-- Left Side: Background Image -->
+  <div class="login-left"></div>
 
-    <mat-card-content>
+  <!-- Right Side: Login Form -->
+  <div class="login-right">
+    <div class="login-form-container">
+      
+      <div class="login-header">
+        <div class="logo-wrapper">
+          <h1 class="logo-title">Reqora</h1>
+          <p class="logo-subtitle">SISTEMA DE GESTIÓN</p>
+        </div>
+        
+        <h2>¡Bienvenido!</h2>
+        <p class="subtitle">Inicie sesión con su cuenta de red.</p>
+      </div>
+
       @if (errorMessage(); as error) {
         <div class="error-banner">
           <mat-icon>error_outline</mat-icon>
@@ -18,42 +24,34 @@
       }
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Usuario</mat-label>
-          <input matInput formControlName="username" placeholder="Ingresa tu usuario" autocomplete="username" />
-          <mat-icon matPrefix>person</mat-icon>
+        <mat-form-field appearance="outline" class="full-width custom-input">
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input matInput formControlName="username" placeholder="Correo electrónico o usuario" autocomplete="username" />
           @if (loginForm.get('username')?.hasError('required') && loginForm.get('username')?.touched) {
             <mat-error>El usuario es obligatorio</mat-error>
           }
-          @if (loginForm.get('username')?.hasError('minlength') && loginForm.get('username')?.touched) {
-            <mat-error>Mínimo 3 caracteres</mat-error>
-          }
         </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Contraseña</mat-label>
+        <mat-form-field appearance="outline" class="full-width custom-input">
+          <mat-icon matPrefix>lock_outline</mat-icon>
           <input
             matInput
             formControlName="password"
             [type]="hidePassword() ? 'password' : 'text'"
-            placeholder="Ingresa tu contraseña"
+            placeholder="Contraseña"
             autocomplete="current-password"
           />
-          <mat-icon matPrefix>lock</mat-icon>
           <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()">
             <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
           @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched) {
             <mat-error>La contraseña es obligatoria</mat-error>
           }
-          @if (loginForm.get('password')?.hasError('minlength') && loginForm.get('password')?.touched) {
-            <mat-error>Mínimo 6 caracteres</mat-error>
-          }
         </mat-form-field>
 
-        <mat-checkbox formControlName="rememberMe" class="remember-me">
-          Recordarme
-        </mat-checkbox>
+        <div class="remember-container">
+          <mat-checkbox formControlName="rememberMe">Recordarme</mat-checkbox>
+        </div>
 
         <button
           mat-flat-button
@@ -65,10 +63,13 @@
           @if (isLoading()) {
             <mat-spinner diameter="20"></mat-spinner>
           } @else {
-            Iniciar Sesión
+            <ng-container>
+              <mat-icon>login</mat-icon> <span>Ingresar</span>
+            </ng-container>
           }
         </button>
       </form>
-    </mat-card-content>
-  </mat-card>
+
+    </div>
+  </div>
 </div>

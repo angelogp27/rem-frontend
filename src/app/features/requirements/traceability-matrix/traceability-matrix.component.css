@@ -69,3 +69,27 @@ table {
 .ceremony-badge.low { background-color: #e8f5e9; color: #388e3c; }
 .cu-name { font-weight: 500; }
 .no-cu { color: #aaa; font-style: italic; }
+
+.hidden {
+  display: none !important;
+}
+
+.view-toggle-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.network-wrapper {
+  width: 100%;
+  height: 600px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.vis-network-container {
+  width: 100%;
+  height: 100%;
+}

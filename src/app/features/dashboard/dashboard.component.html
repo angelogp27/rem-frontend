@@ -2,79 +2,54 @@
   <div class="dashboard-header">
     @if (user$ | async; as user) {
       <h1>Bienvenido, {{ user.username }}</h1>
-      <p class="subtitle">Panel de control del sistema de gestión de requisitos</p>
     } @else {
       <h1>Dashboard</h1>
     }
   </div>
 
-  <!-- Tarjetas de estadísticas -->
-  <div class="stats-grid">
-    <mat-card class="stat-card" appearance="outlined">
-      <mat-card-content>
-        <div class="stat-content">
-          <mat-icon class="stat-icon projects">folder</mat-icon>
-          <div class="stat-info">
-            <span class="stat-value">{{ stats().totalProjects }}</span>
-            <span class="stat-label">Proyectos</span>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="stat-card" appearance="outlined">
-      <mat-card-content>
-        <div class="stat-content">
-          <mat-icon class="stat-icon requirements">assignment</mat-icon>
-          <div class="stat-info">
-            <span class="stat-value">{{ stats().totalRequirements }}</span>
-            <span class="stat-label">Requisitos Totales</span>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="stat-card" appearance="outlined">
-      <mat-card-content>
-        <div class="stat-content">
-          <mat-icon class="stat-icon approved">check_circle</mat-icon>
-          <div class="stat-info">
-            <span class="stat-value">{{ stats().approvedRequirements }}</span>
-            <span class="stat-label">Aprobados</span>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="stat-card" appearance="outlined">
-      <mat-card-content>
-        <div class="stat-content">
-          <mat-icon class="stat-icon pending">hourglass_empty</mat-icon>
-          <div class="stat-info">
-            <span class="stat-value">{{ stats().pendingRequirements }}</span>
-            <span class="stat-label">Pendientes</span>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-  </div>
-
-  <!-- Acceso rápido -->
-  <div class="quick-actions">
-    <h2>Acceso Rápido</h2>
-    <div class="actions-grid">
-      <button mat-flat-button color="primary" routerLink="/projects/new">
+  <!-- Mis Proyectos -->
+  <div class="projects-section">
+    <div class="projects-header">
+      <h2>Mis Proyectos</h2>
+      <button mat-flat-button color="primary" (click)="openCreateDialog()">
         <mat-icon>add</mat-icon>
         Nuevo Proyecto
       </button>
-      <button mat-stroked-button routerLink="/projects">
-        <mat-icon>folder_open</mat-icon>
-        Ver Proyectos
-      </button>
-      <button mat-stroked-button routerLink="/export">
-        <mat-icon>description</mat-icon>
-        Exportar ERS
-      </button>
+    </div>
+    <div class="projects-grid">
+      @for (project of stats().projects; track project.id) {
+        <mat-card class="project-card" appearance="outlined">
+          <mat-card-header>
+            <div mat-card-avatar class="project-avatar">
+              <mat-icon>folder</mat-icon>
+            </div>
+            <mat-card-title>{{ project.nombre }}</mat-card-title>
+            <mat-card-subtitle>{{ project.codigo }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="project-stats">
+              <div class="p-stat">
+                <span class="p-val">{{ project.totalRequirements }}</span>
+                <span class="p-label">Reqs. Totales</span>
+              </div>
+              <div class="p-stat approved">
+                <span class="p-val">{{ project.approvedRequirements }}</span>
+                <span class="p-label">Reqs. Aprob.</span>
+              </div>
+              <div class="p-stat pending">
+                <span class="p-val">{{ project.pendingRequirements }}</span>
+                <span class="p-label">Reqs. Pend.</span>
+              </div>
+            </div>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <button mat-button color="primary" [routerLink]="['/projects', project.id]">Ir al Proyecto</button>
+          </mat-card-actions>
+        </mat-card>
+      }
+      @if (stats().projects.length === 0 && !isLoading()) {
+        <div class="empty-projects">No hay proyectos activos aún.</div>
+      }
     </div>
   </div>
 </div>

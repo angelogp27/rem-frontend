@@ -13,7 +13,14 @@
         <p class="subtitle">Asigna técnicos a los requisitos para generar la matriz.</p>
       </div>
     } @else {
-      <div class="table-wrapper mat-elevation-z1">
+      <div class="view-toggle-container">
+        <mat-button-toggle-group [value]="viewMode" (change)="toggleViewMode($event.value)" aria-label="View Mode">
+          <mat-button-toggle value="table"><mat-icon>table_chart</mat-icon> Tabla Clásica</mat-button-toggle>
+          <mat-button-toggle value="graph"><mat-icon>share</mat-icon> Grafo Interactivo</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      <div [class.hidden]="viewMode !== 'table'" class="table-wrapper mat-elevation-z1">
         <table mat-table [dataSource]="dataSource()">
           
           <!-- Requisito Código -->
@@ -29,6 +36,20 @@
             <th mat-header-cell *matHeaderCellDef> Requisito </th>
             <td mat-cell *matCellDef="let row" class="td-desc">
               <div class="desc-text" [title]="row.descripcionRequisito">{{ row.descripcionRequisito }}</div>
+            </td>
+          </ng-container>
+
+          <!-- Estado Especificación -->
+          <ng-container matColumnDef="estadoEspecificacion">
+            <th mat-header-cell *matHeaderCellDef> Espec. </th>
+            <td mat-cell *matCellDef="let row">
+              @if (row.estadoEspecificacion === 'Completa') {
+                <span style="color: green; font-weight: bold;"><mat-icon style="font-size: 16px; width: 16px; height: 16px; vertical-align: middle;">check_circle</mat-icon> Completa</span>
+              } @else if (row.estadoEspecificacion === 'Incompleta') {
+                <span style="color: red; font-weight: bold;"><mat-icon style="font-size: 16px; width: 16px; height: 16px; vertical-align: middle;">error</mat-icon> Incompleta</span>
+              } @else {
+                <span style="color: gray;">N/A</span>
+              }
             </td>
           </ng-container>
 
@@ -68,6 +89,9 @@
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
         </table>
+      </div>
+      <div [class.hidden]="viewMode !== 'graph'" class="network-wrapper mat-elevation-z1">
+        <div #networkContainer class="vis-network-container"></div>
       </div>
     }
   }

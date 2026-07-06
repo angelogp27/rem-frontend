@@ -18,6 +18,7 @@ import type { Requirement, User } from '../../../core/models';
 interface DialogData {
   projectId: string;
   requirement?: Requirement;
+  defaultType?: string;
 }
 
 @Component({
@@ -55,14 +56,18 @@ export class RequirementFormDialogComponent implements OnInit {
   constructor() {
     this.isEditMode = !!this.data.requirement;
 
+    const initTipo = this.data.requirement?.tipo?.startsWith('RNF_') 
+      ? 'RNF' 
+      : (this.data.requirement?.tipo || (this.data.defaultType === 'BR' ? 'BR' : 'RF'));
+
     this.form = this.fb.group({
-      tipo: [this.data.requirement?.tipo || 'RF', Validators.required],
+      tipo: [initTipo, Validators.required],
+      subTipoRnf: [this.data.requirement?.tipo?.startsWith('RNF_') ? this.data.requirement.tipo : 'RNF_RENDIMIENTO'],
       descripcion: [this.data.requirement?.descripcion || '', [Validators.required, Validators.minLength(10), Validators.maxLength(1000)]],
       necesidadCubierta: [this.data.requirement?.necesidadCubierta || ''],
       iteracionSprint: [this.data.requirement?.iteracionSprint || ''],
       criteriosAceptacion: [this.data.requirement?.criteriosAceptacion || ''],
       prioridad: [this.data.requirement?.prioridad || 'MEDIA', Validators.required],
-      costoEstimado: [this.data.requirement?.costoEstimado || 0, [Validators.required, Validators.min(0)]],
       asignadoAId: [this.data.requirement?.asignadoA?.id || ''],
     });
   }
@@ -96,6 +101,11 @@ export class RequirementFormDialogComponent implements OnInit {
     if (!formData.asignadoAId) {
       delete formData.asignadoAId;
     }
+
+    if (formData.tipo === 'RNF') {
+      formData.tipo = formData.subTipoRnf;
+    }
+    delete formData.subTipoRnf;
 
     const request$ = this.isEditMode
       ? this.requirementService.updateRequirement(this.data.projectId, this.data.requirement!.id, formData)

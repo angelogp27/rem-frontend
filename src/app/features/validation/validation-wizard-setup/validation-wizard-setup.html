@@ -1,0 +1,96 @@
+<div class="wizard-setup-container">
+  <div class="header">
+    <div class="header-left">
+      <button mat-icon-button (click)="onGoBack()" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div>
+        <h1>Configurar Nueva Sesion de Validacion</h1>
+        <p>Selecciona los requisitos y designa stakeholders para iniciar la revision.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="left-col">
+      <mat-card class="selection-card">
+        <mat-card-header>
+          <mat-card-title>Seleccion de Requisitos</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="select-all-row">
+            <mat-checkbox [checked]="selectedReqIds().size > 0 && selectedReqIds().size === requirements().length"
+                          (change)="selectAll()" color="primary">
+              Seleccionar todos disponibles
+            </mat-checkbox>
+          </div>
+          <div class="req-list">
+            @for (req of requirements(); track req.id) {
+              <div class="req-item"
+                   [class.selected]="selectedReqIds().has(req.id)"
+                   [class.locked]="isLocked(req.id)"
+                   (click)="toggleSelection(req.id)">
+                <mat-checkbox [checked]="selectedReqIds().has(req.id)"
+                              [disabled]="isLocked(req.id)"
+                              (click)="$event.stopPropagation()"
+                              (change)="toggleSelection(req.id)"
+                              color="primary"></mat-checkbox>
+                <div class="req-info">
+                  <span class="req-code">{{ req.codigo }}</span>
+                  <span class="req-desc">{{ req.descripcion }}</span>
+                  @if (isLocked(req.id)) {
+                    <span class="locked-badge">
+                      <mat-icon>
+                        {{ req.estado === 'VALIDADO' ? 'task_alt' : 'lock' }}
+                      </mat-icon>
+                      {{ req.estado === 'VALIDADO' ? 'Ya validado' : 'En sesion activa' }}
+                    </span>
+                  }
+                </div>
+                <span class="priority-badge" [ngClass]="(req.prioridad || '').toLowerCase()">{{ req.prioridad }}</span>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="right-col">
+      <mat-card class="stakeholders-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>people</mat-icon> Stakeholders
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="subtitle">Invita revisores para validar estos requisitos.</p>
+          <div class="add-reviewer-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>correo&#64;organizacion.com</mat-label>
+              <input matInput [(ngModel)]="newEmail" (keyup.enter)="addReviewer()">
+            </mat-form-field>
+            <button mat-flat-button color="primary" (click)="addReviewer()">Agregar</button>
+          </div>
+
+          <div class="participants-list">
+            <p class="section-title">PARTICIPANTES ({{ reviewers().length }})</p>
+            @for (rev of reviewers(); track rev) {
+              <div class="participant-item">
+                <div class="avatar">{{ rev.charAt(0).toUpperCase() }}</div>
+                <div class="participant-info">
+                  <span class="name">{{ rev }}</span>
+                  <span class="role">Revisor Invitado</span>
+                </div>
+                <button mat-icon-button color="warn" (click)="removeReviewer(rev)"><mat-icon>close</mat-icon></button>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <button mat-flat-button class="create-btn" [disabled]="isLoading() || selectedReqIds().size === 0" (click)="createSession()">
+        <mat-icon>play_circle_outline</mat-icon> Crear Sesion de Validacion
+      </button>
+    </div>
+  </div>
+</div>

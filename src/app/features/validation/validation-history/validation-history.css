@@ -1,0 +1,364 @@
+.history-container {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+.history-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 4px 0;
+}
+.subtitle {
+  color: #666;
+  font-size: 15px;
+  margin: 0;
+}
+
+.new-session-btn {
+  background-color: #10b981 !important;
+  color: white !important;
+  height: 44px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+/* Summary Row */
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.summary-card {
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.summary-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: #d1d5db;
+}
+.summary-card.active {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.2);
+}
+.summary-card mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px !important;
+}
+.summary-card mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+.approved-card mat-icon { color: #10b981; }
+.rejected-card mat-icon { color: #ef4444; }
+.sessions-card mat-icon { color: #6366f1; }
+.summary-info {
+  display: flex;
+  flex-direction: column;
+}
+.summary-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+}
+.summary-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Sessions List */
+.sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.session-card {
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.2s;
+}
+.session-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.session-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.session-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.session-date {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.status-chip {
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-pending {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+.status-progress {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+.status-paused {
+  background-color: #fce7f3;
+  color: #db2777;
+}
+.status-completed {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.session-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #4b5563;
+}
+.stat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+.stat-icon.approved { color: #10b981; }
+.stat-icon.rejected { color: #ef4444; }
+.stat-icon.pending { color: #9ca3af; }
+
+.session-progress {
+  margin-bottom: 4px;
+  border-radius: 4px;
+}
+.progress-label {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.session-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+.resume-btn {
+  background-color: #10b981 !important;
+  color: white !important;
+}
+
+/* Empty State */
+.empty-card {
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 12px !important;
+  border: 2px dashed #d1d5db;
+}
+.empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #d1d5db;
+  margin-bottom: 16px;
+}
+.empty-card h3 {
+  font-size: 20px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+.empty-card p {
+  color: #9ca3af;
+  margin-bottom: 24px;
+}
+
+.loading-box {
+  text-align: center;
+  padding: 48px;
+  color: #9ca3af;
+}
+
+/* Filtered List */
+.filtered-list-container {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.filtered-list-container h3 {
+  margin: 0 0 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  color: #1f2937;
+}
+.close-list-btn {
+  margin: -8px;
+}
+.filtered-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.filtered-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #f3f4f6;
+}
+.filtered-item mat-icon {
+  margin-top: 2px;
+}
+.text-success { color: #10b981; }
+.text-danger { color: #ef4444; }
+.filtered-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.filtered-code {
+  font-weight: 600;
+  color: #374151;
+}
+.filtered-title {
+  font-size: 14px;
+  color: #4b5563;
+}
+.filtered-obs {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 4px;
+  background-color: #fef2f2;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.filtered-session {
+  font-size: 12px;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+.empty-filtered {
+  text-align: center;
+  color: #9ca3af;
+  padding: 24px;
+  font-style: italic;
+}
+
+/* Search Bar */
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 4px 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.search-bar-container mat-icon {
+  color: #9ca3af;
+}
+.search-bar-container input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 15px;
+  color: #374151;
+}
+
+/* Grouped Sessions */
+.session-group {
+  margin-bottom: 32px;
+}
+.group-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* Filters Toolbar */
+.filters-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.filters-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #4b5563;
+}
+.filters-label mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filter-group label {
+  font-size: 14px;
+  color: #6b7280;
+}
+.filter-select, .filter-date {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: white;
+  color: #374151;
+  font-size: 14px;
+  outline: none;
+}
+.filter-select:focus, .filter-date:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.2);
+}

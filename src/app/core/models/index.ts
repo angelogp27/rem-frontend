@@ -1,5 +1,5 @@
 export type { User, AuthResponse, LoginRequest } from './user.model';
-export type { Project, ProjectRequest } from './project.model';
+export type { Project, ProjectRequest, DashboardStatsResponse, ProjectStatsDto } from './project.model';
 export type {
   Requirement,
   RequirementRequest,

@@ -2,21 +2,11 @@
 @if (isLoginRoute()) {
   <router-outlet></router-outlet>
 } @else {
-  <!-- Layout principal con Navbar + Sidebar -->
-  <app-navbar (toggleSidebar)="toggleSidenav()"></app-navbar>
-
-  <mat-sidenav-container class="sidenav-container">
-    <mat-sidenav
-      #sidenav
-      [mode]="'side'"
-      [opened]="sidenavOpened()"
-      class="sidenav"
-    >
-      <app-sidebar></app-sidebar>
-    </mat-sidenav>
-
-    <mat-sidenav-content class="main-content">
+  <!-- Layout principal con Navbar (sin sidebar) -->
+  <div class="main-wrapper">
+    <app-navbar></app-navbar>
+    <div class="main-content">
       <router-outlet></router-outlet>
-    </mat-sidenav-content>
-  </mat-sidenav-container>
+    </div>
+  </div>
 }

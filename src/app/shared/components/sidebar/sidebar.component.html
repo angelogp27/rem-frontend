@@ -1,16 +1,15 @@
 <nav class="sidebar-nav" aria-label="Menú principal">
-  <mat-nav-list>
+  <div class="sidebar-header">
+    <img src="assets/img/logo.png" alt="Reqora Logo" class="sidebar-logo">
+    <h2 class="sidebar-title">Reqora</h2>
+  </div>
+
+  <mat-nav-list class="sidebar-menu">
     @for (item of menuItems; track item.route) {
-      <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link">
+      <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link" class="menu-item">
         <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
         <span matListItemTitle>{{ item.label }}</span>
       </a>
     }
   </mat-nav-list>
-
-  <!-- TODO: Reemplazar con logo oficial o marca del sistema -->
-  <div class="sidebar-footer">
-    <mat-icon class="footer-icon">engineering</mat-icon>
-    <span class="footer-text">REM v1.0</span>
-  </div>
 </nav>

@@ -1,0 +1,128 @@
+<div class="rfc-container">
+  @if (requirement()) {
+    <header class="rfc-header">
+      <div style="margin-bottom: 16px;">
+        <button mat-icon-button (click)="goBack()" style="background: #f1f5f9; border: none; cursor: pointer; padding: 8px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #64748b;">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+      </div>
+      <div class="rfc-title-area">
+        <span class="badge badge-rfc">RFC-NUEVO</span>
+        <mat-icon style="font-size: 16px; width: 16px; height: 16px; color: #94a3b8; vertical-align: middle; margin: 0 8px;">arrow_forward</mat-icon>
+        <span class="badge badge-req">{{requirement()?.codigo}}</span>
+      </div>
+      
+      <div class="rfc-title-row">
+        <h1>Nueva Solicitud de Cambio para {{requirement()?.codigo}}</h1>
+        
+        @if (impactMatrix()) {
+          <div class="impact-badge" [ngClass]="impactMatrix()?.nivelRiesgoGeneral?.toLowerCase()">
+            <mat-icon class="icon" style="font-size: 18px; width: 18px; height: 18px;">warning</mat-icon>
+            Radio de Impacto Estimado: {{impactMatrix()?.nivelRiesgoGeneral}} ({{impactMatrix()?.riesgoProbabilidad}}%)
+          </div>
+        }
+      </div>
+    </header>
+
+    <div class="rfc-section">
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>The Proposal</h2>
+        <button style="background: transparent; border: none; color: #64748b; font-size: 13px; display: flex; align-items: center; gap: 4px; cursor: pointer;">
+          <mat-icon style="font-size: 18px; width: 18px; height: 18px;">compare_arrows</mat-icon> Version Diff
+        </button>
+      </div>
+
+      <div class="justification-area">
+        <label>Motivo o Justificación del Cambio:</label>
+        <textarea [(ngModel)]="justificacion" rows="2" class="rfc-textarea" placeholder="Explique por qué es necesario este cambio..."></textarea>
+      </div>
+
+      <div class="effort-area" style="margin-bottom: 20px;">
+        <label>Esfuerzo Estimado:</label>
+        <div style="display: flex; gap: 10px;">
+          <input type="number" [(ngModel)]="esfuerzoNumero" class="rfc-input" placeholder="Ej: 5" style="width: 100px; padding: 8px; border-radius: 4px; border: 1px solid #ccc; background: #fff; color: #333;" min="0" />
+          <select [(ngModel)]="esfuerzoUnidad" class="rfc-select" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; background: #fff; color: #333;">
+            <option value="Dias">Días</option>
+            <option value="Horas">Horas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="diff-container">
+        <div class="diff-pane current-pane">
+          <div class="pane-header">
+            <span class="dot red-dot"></span> TEXTO ACTUAL (Línea Base)
+          </div>
+          <div class="pane-content read-only">
+            {{requirement()?.descripcion}}
+          </div>
+        </div>
+        
+        <div class="diff-pane proposed-pane">
+          <div class="pane-header">
+            <span class="dot green-dot"></span> TEXTO PROPUESTO (Edítalo aquí)
+          </div>
+          <div class="pane-content">
+            <textarea [(ngModel)]="textoPropuesto" class="rfc-textarea diff-textarea"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rfc-section">
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+        <h2 style="display: flex; align-items: center; gap: 8px;">
+          <mat-icon style="color: #3b82f6;">bar_chart</mat-icon> Matriz de Impacto en Tiempo Real
+        </h2>
+        <button style="background: transparent; border: none; color: #64748b; font-size: 13px; display: flex; align-items: center; gap: 4px; cursor: pointer;">
+          <mat-icon style="font-size: 18px; width: 18px; height: 18px;">filter_list</mat-icon> Filtrar
+        </button>
+      </div>
+      
+      <div class="table-container">
+        @if (isLoadingImpact()) {
+          <div class="loading-state">Calculando impacto bayesiano...</div>
+        } @else if (impactMatrix()) {
+          <table class="impact-table">
+            <thead>
+              <tr>
+                <th>ELEMENTO AFECTADO (ID)</th>
+                <th>TIPO DE ELEMENTO</th>
+                <th>TIPO DE RELACIÓN</th>
+                <th>NIVEL DE IMPACTO</th>
+                <th>ESFUERZO EST. (HORAS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of impactMatrix()?.items; track item.elementoId) {
+                <tr>
+                  <td class="col-id"><strong>{{item.elementoId}}</strong> {{item.titulo}}</td>
+                  <td class="col-type">{{item.tipoElemento}}</td>
+                  <td class="col-rel">{{item.tipoRelacion}}</td>
+                  <td class="col-level">
+                    <span class="level-badge" [ngClass]="item.nivelImpacto.toLowerCase()">
+                      @if (item.nivelImpacto === 'ALTO') { ↑ }
+                      @if (item.nivelImpacto === 'MEDIO') { — }
+                      @if (item.nivelImpacto === 'BAJO') { ↓ }
+                      @if (item.nivelImpacto === 'CRITICO') { ! }
+                      {{item.nivelImpacto}}
+                    </span>
+                  </td>
+                  <td class="col-effort">{{item.esfuerzoEstimado}}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    </div>
+
+    <div class="rfc-actions">
+      <button class="btn-cancel" (click)="goBack()">Cancelar</button>
+      <button class="btn-submit" (click)="submit()" [disabled]="isSubmitting()">
+        <mat-icon style="font-size: 18px; width: 18px; height: 18px; vertical-align: middle; margin-right: 4px;">security</mat-icon> 
+        {{ isSubmitting() ? 'Procesando...' : 'Enviar a Revisión del Comité (CCCS)' }}
+      </button>
+    </div>
+  }
+</div>

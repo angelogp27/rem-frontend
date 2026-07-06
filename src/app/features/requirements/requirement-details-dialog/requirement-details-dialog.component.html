@@ -1,0 +1,138 @@
+<h2 mat-dialog-title>Detalles del Requisito</h2>
+<mat-dialog-content class="dialog-content">
+  <mat-tab-group animationDuration="0ms">
+    
+    <!-- Pestaña Detalles Generales -->
+    <mat-tab label="General">
+      <div class="tab-pane">
+        <div class="header-info">
+          <span class="code-badge">{{ req.codigo }}</span>
+          <span class="status-chip" [ngClass]="getEstadoClass(req.estado)">{{ req.estado }}</span>
+          <span class="prio-chip" [ngClass]="getPrioridadClass(req.prioridad)">{{ req.prioridad }}</span>
+        </div>
+        
+        <div class="detail-section">
+          <h3>Descripción</h3>
+          <p>{{ req.descripcion }}</p>
+        </div>
+
+        <div class="detail-grid">
+          <div class="grid-item">
+            <strong>Tipo:</strong> {{ req.tipo }}
+          </div>
+          <div class="grid-item">
+            <strong>Solicitante:</strong> {{ req.solicitante.username || 'N/A' }}
+          </div>
+          <div class="grid-item">
+            <strong>Asignado A:</strong> {{ req.asignadoA ? req.asignadoA.username : 'Sin Asignar' }}
+          </div>
+          <div class="grid-item">
+            <strong>Fecha Creación:</strong> {{ req.fechaCreacion | date:'medium' }}
+          </div>
+        </div>
+
+        @if (req.necesidadCubierta) {
+          <div class="detail-section">
+            <h3>Necesidad Cubierta</h3>
+            <p>{{ req.necesidadCubierta }}</p>
+          </div>
+        }
+        
+        @if (req.criteriosAceptacion) {
+          <div class="detail-section">
+            <h3>Criterios de Aceptación</h3>
+            <p style="white-space: pre-wrap">{{ req.criteriosAceptacion }}</p>
+          </div>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Pestaña Especificaciones / Caso de Uso -->
+    <mat-tab label="Especificación">
+      <div class="tab-pane">
+        @if (req.detallesCasoUso) {
+          <div class="use-case-content">
+            @if (req.detallesCasoUso.actorPrincipal) {
+              <p><strong>Actor Principal:</strong> {{ req.detallesCasoUso.actorPrincipal }}</p>
+            }
+            @if (req.detallesCasoUso.precondiciones || req.detallesCasoUso.precondicion) {
+              <div class="detail-section">
+                <h3>Precondiciones</h3>
+                <p style="white-space: pre-wrap">{{ req.detallesCasoUso.precondiciones || req.detallesCasoUso.precondicion }}</p>
+              </div>
+            }
+            @if (req.detallesCasoUso.flujoPrincipal || req.detallesCasoUso.flujoBasico) {
+              <div class="detail-section">
+                <h3>Flujo Principal / Básico</h3>
+                <p style="white-space: pre-wrap">{{ req.detallesCasoUso.flujoPrincipal || req.detallesCasoUso.flujoBasico }}</p>
+              </div>
+            }
+            @if (req.detallesCasoUso.flujosAlternativos) {
+              <div class="detail-section">
+                <h3>Flujos Alternativos</h3>
+                <p style="white-space: pre-wrap">{{ req.detallesCasoUso.flujosAlternativos }}</p>
+              </div>
+            }
+            @if (req.detallesCasoUso.excepciones) {
+              <div class="detail-section">
+                <h3>Excepciones</h3>
+                <p style="white-space: pre-wrap">{{ req.detallesCasoUso.excepciones }}</p>
+              </div>
+            }
+            @if (req.detallesCasoUso.postcondiciones || req.detallesCasoUso.postcondicion || req.detallesCasoUso.garantiasExito) {
+              <div class="detail-section">
+                <h3>Postcondiciones / Garantías de Éxito</h3>
+                <p style="white-space: pre-wrap">{{ req.detallesCasoUso.postcondiciones || req.detallesCasoUso.postcondicion || req.detallesCasoUso.garantiasExito }}</p>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="empty-state">
+            <mat-icon>info</mat-icon>
+            <p>Este requisito no tiene un caso de uso o especificación detallada.</p>
+          </div>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Pestaña Historial -->
+    <mat-tab label="Historial de Cambios">
+      <div class="tab-pane">
+        @if (isLoadingHistory()) {
+          <div class="loading-container">
+            <mat-spinner diameter="40"></mat-spinner>
+          </div>
+        } @else {
+          @if (history().length === 0) {
+            <div class="empty-state">
+              <mat-icon>history</mat-icon>
+              <p>No hay historial de cambios registrado.</p>
+            </div>
+          } @else {
+            <mat-list>
+              @for (v of history(); track v.id) {
+                <mat-list-item class="history-item">
+                  <mat-icon matListItemIcon color="primary">history_edu</mat-icon>
+                  <div matListItemTitle>Versión {{ v.version }} - {{ v.fechaCreacion | date:'short' }}</div>
+                  <div matListItemLine>
+                    <span class="history-author">Por {{ v.creadoPorNombre }}</span>
+                    @if (v.changeRequestEstado) {
+                      <span class="history-tag">({{ v.changeRequestEstado }})</span>
+                    }
+                  </div>
+                  @if (v.changeRequestJustificacion) {
+                    <div matListItemLine class="history-just">Justificación: {{ v.changeRequestJustificacion }}</div>
+                  }
+                </mat-list-item>
+                <mat-divider></mat-divider>
+              }
+            </mat-list>
+          }
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

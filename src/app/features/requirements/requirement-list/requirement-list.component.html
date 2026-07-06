@@ -14,7 +14,12 @@
         <mat-select [formControl]="tipoFilter">
           <mat-option value="">Todos</mat-option>
           <mat-option value="RF">Funcional (RF)</mat-option>
-          <mat-option value="RNF">No Funcional (RNF)</mat-option>
+          <mat-option value="RNF_RENDIMIENTO">Rendimiento</mat-option>
+          <mat-option value="RNF_DISENO">Diseño</mat-option>
+          <mat-option value="RNF_CALIDAD">Calidad</mat-option>
+          <mat-option value="BR">Regla de Negocio (BR)</mat-option>
+          <mat-option value="IE">Interfaz Externa (IE)</mat-option>
+          <mat-option value="RNF">No Funcional (Genérico)</mat-option>
         </mat-select>
       </mat-form-field>
 
@@ -41,10 +46,16 @@
       </mat-form-field>
     </div>
 
-    <button mat-flat-button color="primary" (click)="openCreateDialog()">
-      <mat-icon>add</mat-icon>
-      Nuevo Requisito
-    </button>
+    <div style="display: flex; gap: 10px;">
+      <button mat-flat-button color="primary" (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        Nuevo Requisito
+      </button>
+      <button mat-stroked-button color="primary" (click)="openCreateDialog('BR')">
+        <mat-icon>library_books</mat-icon>
+        Reglas / Int. Ext.
+      </button>
+    </div>
   </div>
 
   @if (isLoading()) {
@@ -84,7 +95,7 @@
           <ng-container matColumnDef="tipo">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo </th>
             <td mat-cell *matCellDef="let req">
-              {{ req.tipo === 'RF' ? 'Funcional' : 'No Funcional' }}
+              {{ formatTipo(req.tipo) }}
             </td>
           </ng-container>
 
@@ -133,16 +144,18 @@
                   <mat-icon>edit</mat-icon>
                   <span>Editar</span>
                 </button>
-                <!-- TODO: Ver Historial -->
-                <button mat-menu-item>
-                  <mat-icon>history</mat-icon>
-                  <span>Historial</span>
+                <!-- Ver detalles -->
+                <button mat-menu-item (click)="openDetailsDialog(req)">
+                  <mat-icon>visibility</mat-icon>
+                  <span>Ver detalles</span>
                 </button>
-                <mat-divider></mat-divider>
-                <button mat-menu-item (click)="openUseCaseEditor(req)">
-                  <mat-icon>description</mat-icon>
-                  <span>Especificar Caso de Uso</span>
-                </button>
+                @if (req.tipo === 'RF' || req.tipo === 'BR' || req.tipo === 'IE') {
+                  <mat-divider></mat-divider>
+                  <button mat-menu-item (click)="openUseCaseEditor(req)">
+                    <mat-icon>description</mat-icon>
+                    <span>Especificar Caso de Uso</span>
+                  </button>
+                }
                 <mat-divider></mat-divider>
                 <button mat-menu-item (click)="deleteRequirement(req)" class="delete-action">
                   <mat-icon color="warn">delete</mat-icon>

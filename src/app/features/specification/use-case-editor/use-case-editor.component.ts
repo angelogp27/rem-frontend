@@ -131,7 +131,6 @@ export class UseCaseEditorComponent implements OnInit {
       tipo: this.data.requirement.tipo,
       descripcion: this.data.requirement.descripcion,
       prioridad: this.data.requirement.prioridad,
-      costoEstimado: this.data.requirement.costoEstimado,
       solicitanteId: this.data.requirement.solicitante.id,
       asignadoAId: this.data.requirement.asignadoA?.id,
       nivelCeremonia: this.currentCeremony,

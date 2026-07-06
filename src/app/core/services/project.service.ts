@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { catchError, shareReplay, tap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
-import { ApiResponse, Page, Project, ProjectRequest } from '../models';
+import { ApiResponse, Page, Project, ProjectRequest, DashboardStatsResponse } from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
@@ -18,6 +18,11 @@ export class ProjectService {
     return this.http.get<ApiResponse<Page<Project>>>(this.apiUrl, { params }).pipe(
       shareReplay(1)
     );
+  }
+
+  /** Obtener estadisticas del dashboard */
+  getDashboardStats(): Observable<ApiResponse<DashboardStatsResponse>> {
+    return this.http.get<ApiResponse<DashboardStatsResponse>>(`${environment.apiUrl}/dashboard/stats`);
   }
 
   /** Obtener un proyecto por ID */

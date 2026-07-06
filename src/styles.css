@@ -1,5 +1,19 @@
-/* ─── Global Styles for REM System ─── */
+/* ─── Global Styles for Reqora System ─── */
 
+:root {
+  --reqora-primary: #a11f3c; /* Burgundy red */
+  --reqora-primary-hover: #82152e;
+  --reqora-bg: #f8f9fb;
+  --reqora-sidebar-bg: #ffffff;
+  --reqora-text: #202224;
+  --reqora-text-muted: #8e95a3;
+  --reqora-border: #eaecf0;
+  
+  /* Override Material components to use our primary */
+  --mdc-filled-button-container-color: var(--reqora-primary);
+  --mdc-filled-button-label-text-color: #ffffff;
+  --mat-sys-primary: var(--reqora-primary);
+}
 /* Scrollbar personalizado */
 ::-webkit-scrollbar {
   width: 8px;

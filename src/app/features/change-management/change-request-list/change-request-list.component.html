@@ -8,78 +8,29 @@
       <button mat-icon-button matTooltip="Como funciona la Red Bayesiana" (click)="openBayesianInfo()">
         <mat-icon>info_outline</mat-icon>
       </button>
-      <button mat-flat-button color="primary" (click)="openForm()" *ngIf="!showForm">
+      <button mat-flat-button color="primary" [routerLink]="['/projects', projectId(), 'change-requests', 'new']">
       <mat-icon>add</mat-icon>
       Nueva Solicitud de Cambio
       </button>
     </div>
   </div>
 
-  <!-- Formulario inline para Nueva Solicitud -->
-  @if (showForm) {
-    <div class="inline-form">
-      <h4>Registrar Solicitud de Cambio</h4>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Requisito a Modificar</mat-label>
-          <mat-select [(ngModel)]="formData.requisitoId" required>
-            @for (req of requirements(); track req.id) {
-              <mat-option [value]="req.id">{{ req.codigo }} - {{ req.descripcion }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Justificación del Cambio</mat-label>
-          <textarea matInput [(ngModel)]="formData.justificacion" rows="3" required></textarea>
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Impacto Técnico</mat-label>
-          <input matInput [(ngModel)]="formData.impactoTecnico" />
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Impacto en Negocio</mat-label>
-          <input matInput [(ngModel)]="formData.impactoNegocio" />
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Riesgos Asociados</mat-label>
-          <input matInput [(ngModel)]="formData.riesgos" />
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Esfuerzo Estimado (Horas/Días)</mat-label>
-          <input matInput [(ngModel)]="formData.esfuerzoEstimado" />
-        </mat-form-field>
-      </div>
-      <div class="form-actions">
-        <button mat-button (click)="cancelForm()">Cancelar</button>
-        <button mat-flat-button color="primary" (click)="saveChangeRequest()" [disabled]="!formData.requisitoId || !formData.justificacion">
-          Crear Solicitud
-        </button>
-      </div>
-    </div>
-  }
-
   @if (isLoading()) {
     <div class="loading">
       <mat-spinner diameter="36"></mat-spinner>
     </div>
   } @else {
-    @if (changeRequests().length === 0 && !showForm) {
+    @if (changeRequests().length === 0) {
       <div class="empty-state">
         <mat-icon>history</mat-icon>
         <p>No hay solicitudes de cambio registradas.</p>
-        <button mat-stroked-button color="primary" (click)="openForm()">Registrar Cambio</button>
+        <button mat-stroked-button color="primary" [routerLink]="['/projects', projectId(), 'change-requests', 'new']">Registrar Cambio</button>
       </div>
     } @else if (changeRequests().length > 0) {
       <table mat-table [dataSource]="changeRequests()" class="cr-table">
         <ng-container matColumnDef="requisito">
           <th mat-header-cell *matHeaderCellDef>Requisito</th>
-          <td mat-cell *matCellDef="let cr"><strong>{{ cr.requisito.codigo }}</strong></td>
+          <td mat-cell *matCellDef="let cr"><strong>{{ cr.codigoRequisito }}</strong></td>
         </ng-container>
         <ng-container matColumnDef="solicitante">
           <th mat-header-cell *matHeaderCellDef>Solicitante</th>
@@ -123,6 +74,9 @@
               </button>
               <button mat-icon-button color="warn" matTooltip="Rechazar" (click)="changeStatus(cr, 'reject')" *ngIf="cr.estado !== 'APROBADO' && cr.estado !== 'RECHAZADO'">
                 <mat-icon>cancel</mat-icon>
+              </button>
+              <button mat-icon-button color="accent" matTooltip="Historial y Línea Base" [routerLink]="['/projects', projectId(), 'requirements', cr.requisitoId, 'history']" [queryParams]="{ from: 'changes' }">
+                <mat-icon>history</mat-icon>
               </button>
             </div>
           </td>

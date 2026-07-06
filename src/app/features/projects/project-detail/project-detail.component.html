@@ -70,7 +70,7 @@
       <!-- Bottom Row: 4 Módulos en Pestañas -->
       <div class="tabs-column">
         <mat-card class="tabs-card">
-          <mat-tab-group animationDuration="0ms">
+          <mat-tab-group animationDuration="0ms" class="project-tabs" [selectedIndex]="selectedTabIndex()" (selectedIndexChange)="selectedTabIndex.set($event)">
             <!-- Módulo 1: Captura -->
             <mat-tab>
               <ng-template mat-tab-label>
@@ -115,6 +115,11 @@
                 Gestión de Cambios
               </ng-template>
               <div class="tab-content">
+                <div style="margin-bottom: 16px; display: flex; gap: 12px;">
+                  <button mat-raised-button color="primary" [routerLink]="['/projects', project()!.id, 'change-requests', 'new']">
+                    <mat-icon>add</mat-icon> Nueva Solicitud de Cambio
+                  </button>
+                </div>
                 <app-change-request-list [projectId]="project()!.id"></app-change-request-list>
               </div>
             </mat-tab>

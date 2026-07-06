@@ -1,0 +1,198 @@
+<div class="history-container">
+  <!-- Header -->
+  <div class="history-header">
+    <div>
+      <h1>Validacion de Requisitos</h1>
+      <p class="subtitle">Historial de sesiones de validacion y estado general del proyecto.</p>
+    </div>
+    <button mat-flat-button class="new-session-btn" (click)="onNewSession()">
+      <mat-icon>add</mat-icon> Nueva Sesion
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-row">
+    <mat-card class="summary-card approved-card" 
+              [class.active]="selectedSummary() === 'APPROVED'" 
+              (click)="toggleSummary('APPROVED')">
+      <mat-card-content>
+        <mat-icon>check_circle</mat-icon>
+        <div class="summary-info">
+          <span class="summary-number">{{ totalApproved }}</span>
+          <span class="summary-label">Requisitos Aprobados</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card rejected-card" 
+              [class.active]="selectedSummary() === 'REJECTED'" 
+              (click)="toggleSummary('REJECTED')">
+      <mat-card-content>
+        <mat-icon>cancel</mat-icon>
+        <div class="summary-info">
+          <span class="summary-number">{{ totalRejected }}</span>
+          <span class="summary-label">Requisitos Rechazados</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card sessions-card"
+              [class.active]="selectedSummary() === 'SESSIONS'" 
+              (click)="toggleSummary('SESSIONS')">
+      <mat-card-content>
+        <mat-icon>history</mat-icon>
+        <div class="summary-info">
+          <span class="summary-number">{{ sessions().length }}</span>
+          <span class="summary-label">Total Sesiones</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  @if (selectedSummary() === 'APPROVED' || selectedSummary() === 'REJECTED') {
+    <div class="filtered-list-container">
+      <h3>
+        Requisitos {{ selectedSummary() === 'APPROVED' ? 'Aprobados' : 'Rechazados' }}
+        <button mat-icon-button (click)="toggleSummary(selectedSummary()!)" class="close-list-btn">
+          <mat-icon>close</mat-icon>
+        </button>
+      </h3>
+      <div class="filtered-list">
+        @for (req of getFilteredRequirements(); track req.requisitoId) {
+          <div class="filtered-item">
+            <mat-icon [class.text-success]="selectedSummary() === 'APPROVED'" 
+                      [class.text-danger]="selectedSummary() === 'REJECTED'">
+              {{ selectedSummary() === 'APPROVED' ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+            <div class="filtered-item-info">
+              <span class="filtered-code">{{ req.codigo }}</span>
+              <span class="filtered-title">{{ req.titulo }}</span>
+              @if (req.observaciones && selectedSummary() === 'REJECTED') {
+                <span class="filtered-obs">Obs: {{ req.observaciones }}</span>
+              }
+            </div>
+            <span class="filtered-session">En: {{ req.sessionTitle }}</span>
+          </div>
+        }
+        @if (getFilteredRequirements().length === 0) {
+          <p class="empty-filtered">No hay requisitos en esta categoria.</p>
+        }
+      </div>
+    </div>
+  } @else if (selectedSummary() === 'SESSIONS') {
+    <div class="search-bar-container">
+      <mat-icon>search</mat-icon>
+      <input type="text" 
+             placeholder="Buscar sesion por titulo o fecha (ej. 2026-07-05)..."
+             [ngModel]="sessionSearchText()"
+             (ngModelChange)="sessionSearchText.set($event)">
+      <button mat-icon-button (click)="toggleSummary('SESSIONS')">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  }
+
+  <div class="filters-toolbar">
+    <span class="filters-label"><mat-icon>filter_list</mat-icon> Filtrar por:</span>
+    
+    <div class="filter-group">
+      <label>Fecha:</label>
+      <select [ngModel]="dateFilter()" (ngModelChange)="dateFilter.set($event)" class="filter-select">
+        <option value="ALL">Todas</option>
+        <option value="TODAY">Hoy</option>
+        <option value="YESTERDAY">Ayer</option>
+        <option value="CUSTOM">Específica...</option>
+      </select>
+      @if (dateFilter() === 'CUSTOM') {
+        <input type="date" [ngModel]="customDate()" (ngModelChange)="customDate.set($event)" class="filter-date">
+      }
+    </div>
+
+    <div class="filter-group">
+      <label>Estado:</label>
+      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)" class="filter-select">
+        <option value="ALL">Todos</option>
+        <option value="PENDING">Pendiente</option>
+        <option value="IN_PROGRESS">En Progreso</option>
+        <option value="PAUSED">Pausada</option>
+        <option value="COMPLETED">Completada</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Sessions List -->
+  <div class="sessions-list">
+    @if (isLoading()) {
+      <div class="loading-box"><p>Cargando sesiones...</p></div>
+    } @else if (sessions().length === 0) {
+      <mat-card class="empty-card">
+        <mat-card-content>
+          <mat-icon class="empty-icon">playlist_add_check</mat-icon>
+          <h3>No hay sesiones de validacion</h3>
+          <p>Crea tu primera sesion para comenzar a validar los requisitos del proyecto.</p>
+          <button mat-flat-button class="new-session-btn" (click)="onNewSession()">
+            <mat-icon>add</mat-icon> Crear Primera Sesion
+          </button>
+        </mat-card-content>
+      </mat-card>
+    } @else {
+      @for (group of getGroupedSessions(); track group.label) {
+        <div class="session-group">
+          <h2 class="group-label">{{ group.label }}</h2>
+          @for (session of group.sessions; track session.id) {
+            <mat-card class="session-card">
+              <mat-card-content>
+                <div class="session-top">
+                  <div class="session-info">
+                    <h3>{{ session.titulo }}</h3>
+                    <span class="session-date">{{ session.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}</span>
+                  </div>
+                  <span class="status-chip" [ngClass]="getStatusClass(session.estado)">
+                    {{ getStatusLabel(session.estado) }}
+                  </span>
+                </div>
+
+                <div class="session-stats">
+                  <div class="stat">
+                    <mat-icon class="stat-icon approved">check_circle</mat-icon>
+                    <span>{{ getApprovedCount(session) }} Aprobados</span>
+                  </div>
+                  <div class="stat">
+                    <mat-icon class="stat-icon rejected">cancel</mat-icon>
+                    <span>{{ getRejectedCount(session) }} Rechazados</span>
+                  </div>
+                  <div class="stat">
+                    <mat-icon class="stat-icon pending">radio_button_unchecked</mat-icon>
+                    <span>{{ getPendingCount(session) }} Pendientes</span>
+                  </div>
+                </div>
+
+                <mat-progress-bar mode="determinate" [value]="getProgressPercent(session)" class="session-progress"></mat-progress-bar>
+                <span class="progress-label">{{ getProgressPercent(session) }}% completado</span>
+
+                <div class="session-actions">
+                  @if (session.estado === 'PAUSED' || session.estado === 'IN_PROGRESS' || session.estado === 'PENDING') {
+                    <button mat-flat-button class="resume-btn" (click)="onResume(session.id)">
+                      <mat-icon>play_arrow</mat-icon> Reanudar
+                    </button>
+                  }
+                  @if (session.estado === 'COMPLETED') {
+                    <button mat-stroked-button (click)="onResume(session.id)">
+                      <mat-icon>visibility</mat-icon> Ver Detalle
+                    </button>
+                  }
+                  @if (session.estado !== 'COMPLETED') {
+                    <button mat-icon-button color="warn" (click)="onDelete(session.id)" matTooltip="Eliminar sesion">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      }
+      @if (getGroupedSessions().length === 0) {
+        <p class="empty-filtered">No se encontraron sesiones que coincidan con la busqueda.</p>
+      }
+    }
+  </div>
+</div>
